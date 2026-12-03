@@ -5,7 +5,7 @@
     "": {
       "name": "swiplets-official",
       "devDependencies": {
-        "@swipt/cli": "0.1.0-nightly.110",
+        "@swipt/cli": "0.1.0-nightly.122",
       },
     },
     "activity-monitor": {
@@ -13,8 +13,8 @@
       "version": "0.1.0",
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.110",
-        "@swipt/cli": "0.1.0-nightly.110",
+        "@swipt/api": "0.1.0-nightly.122",
+        "@swipt/cli": "0.1.0-nightly.122",
         "@types/react": "~19.3.0",
         "expo-sqlite": "~58.0.15",
         "react": "19.3.0",
@@ -27,8 +27,8 @@
       "version": "0.2.0",
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.110",
-        "@swipt/cli": "0.1.0-nightly.110",
+        "@swipt/api": "0.1.0-nightly.122",
+        "@swipt/cli": "0.1.0-nightly.122",
         "@types/react": "~19.3.0",
         "expo-maps": "~58.0.11",
         "react": "19.3.0",
@@ -43,8 +43,8 @@
       },
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.110",
-        "@swipt/cli": "0.1.0-nightly.110",
+        "@swipt/api": "0.1.0-nightly.122",
+        "@swipt/cli": "0.1.0-nightly.122",
         "@types/react": "~19.3.0",
         "expo-sqlite": "~58.0.15",
         "react": "19.3.0",
@@ -56,8 +56,8 @@
       "version": "0.2.0",
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.110",
-        "@swipt/cli": "0.1.0-nightly.110",
+        "@swipt/api": "0.1.0-nightly.122",
+        "@swipt/cli": "0.1.0-nightly.122",
         "@types/react": "~19.3.0",
         "react": "19.3.0",
         "typescript": "^7.0.2",
@@ -419,21 +419,23 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@swipt/api": ["@swipt/api@0.1.0-nightly.110", "", { "dependencies": { "@standard-schema/spec": "^1.1.0" }, "peerDependencies": { "@expo/ui": "~58.0.26", "@types/react": "~19.3.0", "expo": "~58.0.22", "expo-localization": "~58.0.5", "expo-maps": "~58.0.11", "expo-sqlite": "~58.0.15", "react": "19.3.0", "react-native": "0.88.1", "react-native-worklets": "0.13.0" }, "optionalPeers": ["@expo/ui", "@types/react", "expo", "expo-localization", "expo-maps", "expo-sqlite", "react", "react-native", "react-native-worklets"] }, "sha512-VqgMFwEDGIafJ3DUGLHsku1H4sPgOGplQqeb6OjCgh+mCCOdzvPGdzs1QKOr1zWahwaUyxnXZyvJZYKQUKuXbw=="],
+    "@swipt/api": ["@swipt/api@0.1.0-nightly.122", "", { "dependencies": { "@standard-schema/spec": "^1.1.0" }, "peerDependencies": { "@expo/ui": "~58.0.26", "@types/react": "~19.3.0", "expo": "~58.0.22", "expo-localization": "~58.0.5", "expo-maps": "~58.0.11", "expo-sqlite": "~58.0.15", "react": "19.3.0", "react-native": "0.88.1", "react-native-worklets": "0.13.0" }, "optionalPeers": ["@expo/ui", "@types/react", "expo", "expo-localization", "expo-maps", "expo-sqlite", "react", "react-native", "react-native-worklets"] }, "sha512-N1l6BX8Q5U9ppd7Ez3wW3ZL2OEWA3UNdWADdQjRlGcHxaOa7ERDoTkHxqHHYL7gmMK9LfVFIJRtxq5x3eYoQzw=="],
 
-    "@swipt/cli": ["@swipt/cli@0.1.0-nightly.110", "", { "dependencies": { "@babel/core": "^7.29.7", "@babel/plugin-transform-block-scoping": "^7.29.12", "@babel/runtime": "^7.29.10", "@bufbuild/protobuf": "^2.16.0", "@expo/env": "^2.5.3", "@inquirer/core": "^12.0.6", "@inquirer/password": "^5.2.5", "@inquirer/select": "^5.2.8", "@swipt/developer-disk-image": "27.2.0", "babel-preset-expo": "~58.0.23", "bonjour-service": "^1.4.4", "esbuild": "^0.28.2", "fflate": "^0.8.3", "i18next": "^27.1.1", "image-size": "^2.0.4", "multicast-dns": "^7.2.5", "react-native-worklets": "0.13.0", "string-width": "^8.1.0", "typescript": "7.0.2" }, "optionalDependencies": { "@swipt/driver-darwin-arm64": "0.1.0-nightly.110", "@swipt/driver-darwin-x64": "0.1.0-nightly.110", "@swipt/driver-linux-arm64": "0.1.0-nightly.110", "@swipt/driver-linux-x64": "0.1.0-nightly.110", "@swipt/driver-win32-arm64": "0.1.0-nightly.110", "@swipt/driver-win32-x64": "0.1.0-nightly.110" }, "peerDependencies": { "@swipt/api": "0.1.0-nightly.110" }, "bin": { "swipt": "dist/bin/swipt.js" } }, "sha512-3Sjw4/icdP06lYeFgMqh2LcbVNY5WNZuyOQ04x2t4eHQmUwG4BbkXr4NQNjE9MqygUw/SOYec98BVj+dvi8KFw=="],
+    "@swipt/cli": ["@swipt/cli@0.1.0-nightly.122", "", { "dependencies": { "@babel/core": "^7.29.7", "@babel/plugin-transform-block-scoping": "^7.29.12", "@babel/runtime": "^7.29.10", "@bufbuild/protobuf": "^2.16.0", "@expo/env": "^2.5.3", "@inquirer/core": "^12.0.6", "@inquirer/password": "^5.2.5", "@inquirer/select": "^5.2.8", "@swipt/developer-disk-image": "27.2.1", "babel-preset-expo": "~58.0.23", "bonjour-service": "^1.4.4", "esbuild": "^0.28.2", "fflate": "^0.8.3", "i18next": "^27.1.1", "image-size": "^2.0.4", "multicast-dns": "^7.2.5", "react-native-worklets": "0.13.0", "string-width": "^8.1.0", "typescript": "7.0.2" }, "optionalDependencies": { "@swipt/driver-darwin-arm64": "0.1.0-nightly.122", "@swipt/driver-darwin-x64": "0.1.0-nightly.122", "@swipt/driver-linux-arm64": "0.1.0-nightly.122", "@swipt/driver-linux-x64": "0.1.0-nightly.122", "@swipt/driver-win32-arm64": "0.1.0-nightly.122", "@swipt/driver-win32-x64": "0.1.0-nightly.122" }, "peerDependencies": { "@swipt/api": "0.1.0-nightly.122" }, "bin": { "swipt": "dist/bin/swipt.js" } }, "sha512-f6nbEVqoEI8t3RQkKMiTvLW932LxrX9edpNVV3lf+Sb9YvNTOB7EpURvzYBuTeasmAo7cyQA6BNsok0CsM+2qA=="],
 
-    "@swipt/developer-disk-image": ["@swipt/developer-disk-image@27.2.0", "", {}, "sha512-K5ScvHFY3oMMiU/1vjnvkz1zTkK3OhCRdF/RehVpwYCWUFoIZI5yu8qr6LF16WcDh9Eh8zUDSgdMH8cMs36q3Q=="],
+    "@swipt/developer-disk-image": ["@swipt/developer-disk-image@27.2.1", "", {}, "sha512-B8ylJxCKEztsgsDtmcHB8aYTuITdR8cFAFKdK1LYReiRkJRdTHX4iRznP4xseEwFOzjXuhpe6HhbQIiDgZYzqQ=="],
 
-    "@swipt/driver-darwin-arm64": ["@swipt/driver-darwin-arm64@0.1.0-nightly.110", "", { "os": "darwin", "cpu": "arm64", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-oTnBu9VMlsm6aKk5YrkRXIuSegkjSNOAuGH4S4V3yq07nB0ju/LQSvQWMMpaus4vyiaLlIphXLFoX6an/Sp/qA=="],
+    "@swipt/driver-darwin-arm64": ["@swipt/driver-darwin-arm64@0.1.0-nightly.122", "", { "os": "darwin", "cpu": "arm64", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-f+M2x37gnqwAn6mQFMIzkFlDvP6KlsQdIUGd67b2zPMUYx2iyVXkMvs1KoJY55Hy0ibksAgfmkPw7JPJvC5XSQ=="],
 
-    "@swipt/driver-darwin-x64": ["@swipt/driver-darwin-x64@0.1.0-nightly.110", "", { "os": "darwin", "cpu": "x64", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-4xjK8FwxVCLSIvi7HhMT3TawmyO3mJatqy52qu2MlwsMF5xgsDnVsLnuH7QdUAtI5LWkZHgsDhqIryHz2Mo2NA=="],
+    "@swipt/driver-darwin-x64": ["@swipt/driver-darwin-x64@0.1.0-nightly.122", "", { "os": "darwin", "cpu": "x64", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-JL925m7/RqdxC1X/Cj/ZF3HdUVBZdAxB0oaC5SS1DROLmb9ll1BsH2o2cI0xqAuIiUtIzFF686oHO1CMbmdk2g=="],
 
-    "@swipt/driver-linux-x64": ["@swipt/driver-linux-x64@0.1.0-nightly.110", "", { "os": "linux", "cpu": "x64", "libc": "glibc", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-WO44YpxifSU9Cg5awa03a1gR3ATRts6d70AIRB2cjsxmgd2ZHj+mk+/+uz8BGrWjxqk4PtZFlTTPm4LYJ1t+zQ=="],
+    "@swipt/driver-linux-arm64": ["@swipt/driver-linux-arm64@0.1.0-nightly.122", "", { "os": "linux", "cpu": "arm64", "libc": "glibc", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-IHDoBhuFQA4r0HXrLzMMWXie254/nx0FAvE3jYpUYKYCa8oeKI8AW5TJWgwZUp96JLJZMfEUNBojhGGg5Q5+fg=="],
 
-    "@swipt/driver-win32-arm64": ["@swipt/driver-win32-arm64@0.1.0-nightly.110", "", { "os": "win32", "cpu": "arm64", "bin": { "swipt-driver": "swipt-driver.exe" } }, "sha512-dd4T0v+Nb5WnF7WwNqhhqyLEvyV+Pdxbux02Fgkn0BvCzWyES7AB36qrhB2HyiCt7ZaUMcMcCWatcyqx4rDYgw=="],
+    "@swipt/driver-linux-x64": ["@swipt/driver-linux-x64@0.1.0-nightly.122", "", { "os": "linux", "cpu": "x64", "libc": "glibc", "bin": { "swipt-driver": "swipt-driver" } }, "sha512-dTMr8xyb3nOj1X4xDCyw5NFoI/KOV+6a6bgjIfIgrDkYNZUL878Gj985BYii94jQHhz1Bn9SyCcA0qZfMKWDqg=="],
 
-    "@swipt/driver-win32-x64": ["@swipt/driver-win32-x64@0.1.0-nightly.110", "", { "os": "win32", "cpu": "x64", "bin": { "swipt-driver": "swipt-driver.exe" } }, "sha512-yPdTJ7gYLej6YL4wh8G8TPBd4Z08xG6RbY/0rE0jPRTRKPL8Z2PlCAE4Fa56ItJJCoPSfeNKUXHksBNGMNN/hw=="],
+    "@swipt/driver-win32-arm64": ["@swipt/driver-win32-arm64@0.1.0-nightly.122", "", { "os": "win32", "cpu": "arm64", "bin": { "swipt-driver": "swipt-driver.exe" } }, "sha512-RQvsdb66xUL2phyhRW8qOK10Ga3tuo8GaBafQnvq/KbyhkPQXJziD68mwMMBpzrct+/j9eW+T5M71Ds9tdqWvA=="],
+
+    "@swipt/driver-win32-x64": ["@swipt/driver-win32-x64@0.1.0-nightly.122", "", { "os": "win32", "cpu": "x64", "bin": { "swipt-driver": "swipt-driver.exe" } }, "sha512-2sTB9z4Npo9omGDBIYcYpygn+EyBsXAo7wYFEl0pv92wifovufOgSeZKvtYClaE0PExq4heh0DDmqyL94eQ2qQ=="],
 
     "@types/istanbul-lib-coverage": ["@types/istanbul-lib-coverage@2.0.6", "", {}, "sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w=="],
 
