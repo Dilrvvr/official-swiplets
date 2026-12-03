@@ -64,7 +64,7 @@
     },
     "platforms": {
       "ios": {
-        "minimumVersion": 17.4
+        "minimumVersion": 17
       }
     },
     "app": "./src/App.tsx",
@@ -76,8 +76,8 @@
   },
   "devDependencies": {
     "@expo/ui": "~58.0.26",
-    "@swipt/api": "0.1.0-nightly.110",
-    "@swipt/cli": "0.1.0-nightly.110",
+    "@swipt/api": "0.1.0-nightly.122",
+    "@swipt/cli": "0.1.0-nightly.122",
     "@types/react": "~19.3.0",
     "expo-maps": "~58.0.11",
     "react": "19.3.0",
