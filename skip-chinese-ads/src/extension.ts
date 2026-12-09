@@ -11,7 +11,9 @@ import * as screen from "@swipt/api/ios/screen";
 import { defineAction, defineExtension } from "@swipt/api/swiplet";
 
 import {
+  adWindows,
   closeRules,
+  countdownRule,
   rules,
   sdkCloseRules,
   sdkRules,
@@ -32,7 +34,7 @@ const ownApps = /^(?:com\.apple\.|io\.nekohasekai\.swipt(?:\.|$))/;
 // These apps warn about screen recording while the device streams its screen.
 const captureWarningApps = new Set(["com.unionpay.chsp", "com.uniqlo.cn"]);
 
-const adWindowMs = 5_000;
+const defaultAdWindowMs = 5_000;
 const repeatDistance = 40;
 const learnedLimit = 4;
 const learnedMargin = 20;
@@ -80,6 +82,7 @@ interface Round {
   readonly app: string;
   readonly launched: number;
   readonly started: number;
+  readonly adWindowMs: number;
   readonly screenSize: ScreenSize;
   readonly fuzzy: boolean;
   readonly selectors: Rule[];
@@ -126,7 +129,8 @@ const around = (
   ];
 };
 
-const adTimeLeft = (round: Round) => adWindowMs - (Date.now() - round.started);
+const adTimeLeft = (round: Round) =>
+  round.adWindowMs - (Date.now() - round.started);
 
 const claimTap = async (round: Round, point: Point) => {
   const pending = [...round.taps].find(
@@ -203,7 +207,7 @@ const skipByAccessibility = async (round: Round) => {
     const found = await accessibility.find(round.selectors, {
       timeoutMs: timeLeft,
       poll: true,
-      pollTimeoutMs: adWindowMs,
+      pollTimeoutMs: round.adWindowMs,
       signal: round.skipping,
     });
     if (found === null) {
@@ -222,10 +226,15 @@ const skipByAccessibility = async (round: Round) => {
     try {
       const tapping = Date.now();
       try {
-        await accessibility.tap(found, {
-          timeoutMs: timeLeft,
-          signal: AbortSignal.any([round.skipping, claim.tap.aim.signal]),
-        });
+        const aiming = AbortSignal.any([round.skipping, claim.tap.aim.signal]);
+        if (found.disabled === true) {
+          await input.tap(centerOf(found.frame), { signal: aiming });
+        } else {
+          await accessibility.tap(found, {
+            timeoutMs: timeLeft,
+            signal: aiming,
+          });
+        }
       } catch (error) {
         if (claim.tap.aim.signal.aborted && !round.skipping.aborted) {
           continue;
@@ -561,13 +570,12 @@ const runRound = async (
     app,
     launched,
     started,
+    adWindowMs: adWindows[app] ?? defaultAdWindowMs,
     screenSize,
     fuzzy,
-    selectors: (fuzzy ? sdkRules : rules[app].flat()).map((rule) => ({
-      ...rule,
-      app,
-      not: rewarded,
-    })),
+    selectors: [...(fuzzy ? sdkRules : rules[app].flat()), countdownRule].map(
+      (rule) => ({ ...rule, app, not: rewarded }),
+    ),
     learned: await readControls(app),
     signal,
     skipping: AbortSignal.any([signal, skipped.signal]),
@@ -600,7 +608,7 @@ const runRound = async (
             ...(round.learned.length > 0 && !captureWarningApps.has(app)
               ? [skipOnScreen(round)]
               : []),
-            retryWhileUnavailable(round, started, adWindowMs, () =>
+            retryWhileUnavailable(round, started, round.adWindowMs, () =>
               skipByAccessibility(round),
             ),
           ];
