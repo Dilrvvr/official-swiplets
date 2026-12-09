@@ -36,19 +36,35 @@ const closeIn = (container: string, ...images: string[]): Close[] =>
 const sdk = {
   adgain: skip("AdGainAdCircularSkipButton", "AdGainAdSkipButton"),
   baidu: skip("BaiduMobAdSkipButtonView"),
+  // Baidu's own splash in 百度网盘 and 一刻相册: the tappable view is an empty
+  // UIImageView, and the "跳过 5" label lies over it as a sibling.
+  bdnc: {
+    class: "UILabel",
+    label: /^跳过/,
+    within: {
+      class:
+        /^BDNC(?:Splash\w*(?:View|Window)|BrandSplash\w*View|APIAdView|NonStandardAdView|SlashCSJ\w*View)$/,
+    },
+  },
   beizi: skip("BeiZiSkipView"),
   bytedance: skip("BDASplashSkipButton"),
   cjzf: skip("CJZFAdSDKInterstitialSkipView", "CJZFChannelSplashSkipButton"),
-  csj: skip(
-    "BUDynamicSkipView",
-    "BUDynamicSkipWithCountdownsSkipBtnView",
-    "BUDynamicSkipWithTimeSkipBtnView",
-    "BUSkipButton",
-    "CSJDynamicSkipView",
-    "CSJDynamicSkipWithCountdownsSkipBtnView",
-    "CSJDynamicSkipWithTimeSkipBtnView",
-    "CSJSkipButton",
-  ),
+  csj: [
+    skip(
+      "BUDynamicSkipView",
+      "BUDynamicSkipWithCountdownsSkipBtnView",
+      "BUDynamicSkipWithTimeSkipBtnView",
+      "BUSkipButton",
+      "CSJDynamicSkipView",
+      "CSJDynamicSkipWithCountdownsSkipBtnView",
+      "CSJDynamicSkipWithTimeSkipBtnView",
+      "CSJSkipButton",
+    ),
+    // Ugen templates have no skip class: the countdown widget's view carries
+    // its class name as the identifier, and the V3 cycle skip is a label.
+    { identifier: "CSJUgenCountDownSkipWidget" },
+    { class: "UgenV3LabelView", label: /跳过$/ },
+  ],
   cxh: skip("CXHAdSDKInterstitialSkipView", "CXHChannelSplashSkipButton"),
   cxjs: {
     class: "UIButton",
@@ -65,9 +81,10 @@ const sdk = {
       "GDTSplashSkipContentView",
       "GDTSplashSkipView",
     ),
-    // A splash drawn from a server template has no skip class of its own.
+    // A splash drawn from a server template has no skip class of its own. The
+    // label class carries the UDK_ prefix only in GDT 4.15.65 to 4.16.05.
     {
-      class: "UDK_GDTDLLabel",
+      class: /^(?:UDK_)?GDTDLLabel$/,
       label: /^跳过/,
       within: { class: "GDTSplashDLView" },
     },
@@ -83,16 +100,33 @@ const sdk = {
     "KSAdSplashCircleJumpView",
     "KSAdSplashEndJumpView",
   ),
+  // 领页 (CJ): its own splash splits "跳过" and the countdown into two labels.
+  lingye: [
+    { class: "UILabel", label: "跳过", within: { class: "CJSplashView" } },
+    {
+      class: "UIButton",
+      label: /^跳过/,
+      within: { class: "LingYeFSplashAdView" },
+    },
+  ],
   meishu: {
     label: /^跳过$/,
     within: {
       class: /^(?:MS|HR|LH)CircularProgressBar$/,
       within: {
         class:
-          /^(?:MS|HR|LH)(?:SplashScreenView|(?:MS|HR|LH|BU|BD|KS)NativeSplashView)$/,
+          /^(?:MS|HR|LH)(?:SplashScreenView|(?:MS|HR|LH|BU|BD|GDT|KS)NativeSplashView)$/,
       },
     },
   },
+  menta: [
+    skip("MentaVL44SkipAdButton", "MentaVL48LaunchAdButton"),
+    {
+      class: "UIButton",
+      label: /跳过/,
+      within: { class: /^(?:MentaNativeSplashAdView|MVlionSplashAdView)$/ },
+    },
+  ],
   mintegral: skip("MTGSplashCloseView"),
   nad: {
     class: "UIButton",
@@ -102,11 +136,50 @@ const sdk = {
   nangua: {
     class: "UILabel",
     label: /^跳过/,
-    within: { class: "CQSplashSkip" },
+    within: { class: /^CQSplash(?:Skip|Cover)$/ },
   },
+  octopus: [
+    {
+      class: "UIButton",
+      label: /^跳过/,
+      within: { class: "OctCountDownView" },
+    },
+    // The notification-card splash hides the countdown and adds a plain button
+    // next to the card.
+    {
+      class: "UIButton",
+      label: "跳过",
+      parent: {
+        has: {
+          class: /^Oct(?:NotificationCard|EnterNowNotifi|GifeNotifi)View$/,
+        },
+      },
+    },
+  ],
+  // 优酷 OneAd (FT*): a plain view with a tap gesture holding the skip text,
+  // with the countdown in a separate label or drawn into an image.
+  oneAd: skip(
+    "FTAdCountDownView",
+    "FTAdSplashCDView",
+    "FTAdSplashDountDownView",
+  ),
   pangle: skip("PAGAppOpenAdSkipButton", "PAGSkipButton"),
+  // A countdown label with its own tap: "5s | 跳过".
+  qumeng: {
+    class: "UILabel",
+    label: /跳过/,
+    within: { class: /^(?:QM|QuMeng)SplashView$/ },
+  },
   sdm: skip("SDMTSplashCloseView"),
   sigmob: skip("SigmobSkipView"),
+  // Taku's own offers (SDM ADX, MyOffer).
+  taku: {
+    class: "UIButton",
+    label: /跳过/,
+    within: { class: "SDMOfferSplashView" },
+  },
+  // Alimama Tanx: the countdown is drawn into an image.
+  tanx: skip("TXAdCountDownView"),
   tencent: skip(
     "GDTSplashCloseAnimateView",
     "TGGDTSplashCloseAnimateNewView",
@@ -121,26 +194,38 @@ const sdk = {
     "UBiXSkipView",
     "UbiXMSkipView",
   ),
+  // 旺脉 (XAd): "05|关闭" counting down, with no 跳过 at all.
+  wangmai: { class: "UIButton", label: /^\d{2}\|关闭$/ },
   xhLaunchAd: skip("XHLaunchAdButton"),
 };
 
 export const sdkRules: Rule[] = Object.values(sdk).flat();
 
+// Apps whose splash often shows up later than the default window.
+export const adWindows: Record<string, number> = {
+  "com.autonavi.amap": 12000,
+  "com.baidu.map": 12000,
+  "com.danlan.xiaolan": 12000,
+  "com.hupu.games.pro": 12000,
+  "com.tencent.QQMusic": 12000,
+};
+
+export const countdownRule: Rule = {
+  label:
+    /^(?=.*(?:\d|广告))[\d\ssS秒|｜:：·()（）]*(?:点击)?跳过(?:广告)?[\d\ssS秒|｜:：·()（）]*$/,
+};
+
 export const rules: Record<string, (Rule | Rule[])[]> = {
-  CtClient: [{ class: "UIButton", label: /^(?:\d+ 跳过|跳过\d+s)$/ }],
+  // "跳过3s" counting down, or a bare "跳过" when the server sends no duration.
+  CtClient: [{ class: "UIButton", label: /^跳过(?:\d+s)?$/ }],
   "Letarrow.QTimes": [
-    { class: "UILabel", label: "跳过", within: { class: "CJSplashView" } },
-    {
-      class: "UIButton",
-      label: /^跳过/,
-      within: { class: "LingYeFSplashAdView" },
-    },
     sdk.beizi,
     sdk.cjzf,
     sdk.csj,
     sdk.cxh,
     sdk.gdt,
     sdk.kuaishou,
+    sdk.lingye,
     sdk.sdm,
     sdk.meishu,
   ],
@@ -149,8 +234,11 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     { class: "SDButton", within: { class: "SDSplashView" } },
   ],
   "cn.10086.app": [
-    { label: /^\d+ 跳过$/, within: { class: "CMCCLaunchView" } },
-    { class: "UIButton", label: "common close" },
+    {
+      class: "UIButton",
+      label: /^\d+ 跳过$/,
+      within: { class: "CMCCStartContentView" },
+    },
   ],
   "cn.12306.rails12306": [
     {
@@ -196,17 +284,15 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     sdk.kuaishou,
     sdk.sigmob,
   ],
-  "com.178.nga": [sdk.csj, sdk.dn, sdk.gdt, sdk.kuaishou],
-  "com.2345.KingWeather": [
-    {
-      class: "UILabel",
-      label: /跳过/,
-      within: { class: /^(QMSplashView|QuMengSplashView)$/ },
-    },
-    sdk.gdt,
-    sdk.meishu,
+  // NGA hands DoNews its own skip view and hides the skip controls of the
+  // networks behind it.
+  "com.178.nga": [sdk.dn],
+  "com.2345.KingWeather": [sdk.gdt, sdk.meishu, sdk.qumeng],
+  // A view that is an accessibility element labelled "跳过"; the countdown is
+  // in a hidden label.
+  "com.360buy.jdmobile": [
+    { label: "跳过", within: { class: "JDAdStartView" } },
   ],
-  "com.360buy.jdmobile": [skip("JDStartVideoJumpView")],
   "com.500wan.rabbit.01": [sdk.gdt, sdk.kuaishou, sdk.sigmob, sdk.meishu],
   "com.51job.ios51job": [
     skip("QJNAppOpenAd.AdSkipButton"),
@@ -228,12 +314,8 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.antgroup.aijk.iphone": [skip("APSplashSkipButton")],
   "com.antgroup.leopard.ios": [skip("APSplashSkipButton")],
   "com.apalonapps.planesfree": [sdk.pangle],
-  "com.autonavi.amap": [
-    {
-      class: "_NMFSCExpandTouchAreaButton",
-      within: { class: "WINSplashView" },
-    },
-  ],
+  // The class is only used for WINSplashView's skip button.
+  "com.autonavi.amap": [skip("_NMFSCExpandTouchAreaButton")],
   "com.babytree.pregnancy": [
     skip("FLSkipAdButton"),
     sdk.adgain,
@@ -244,35 +326,43 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   ],
   "com.baidu.app.aiinquiry": [sdk.xhLaunchAd],
   "com.baidu.homework": [sdk.csj, sdk.gdt],
-  "com.baidu.inputMethod": [
-    sdk.baidu,
-    sdk.beizi,
-    sdk.csj,
-    sdk.gdt,
-    sdk.nad,
-  ],
+  "com.baidu.inputMethod": [sdk.baidu, sdk.beizi, sdk.csj, sdk.gdt, sdk.nad],
   "com.baidu.map": [
     {
       class: "UIButton",
       label: /^跳过/,
       within: { class: "BMADSplashView" },
     },
+    // 旺脉 reads a bare "关闭" once the countdown ends.
+    {
+      class: "UIButton",
+      label: /^(?:\d{2}\|)?关闭$/,
+      within: { class: "BMADSplashWindow" },
+    },
     sdk.csj,
     sdk.gdt,
     sdk.kuaishou,
+    sdk.menta,
     sdk.nad,
-    sdk.sigmob,
-    sdk.tobid,
+    sdk.octopus,
+    sdk.qumeng,
+    sdk.taku,
     sdk.ubix,
+    sdk.wangmai,
     sdk.meishu,
   ],
   "com.baidu.netdisk": [
-    skip("BDNCNovelForceAdSkipView", "MentaVL44SkipAdButton"),
+    skip("BDNCNovelForceAdSkipView"),
     sdk.baidu,
+    sdk.bdnc,
     sdk.beizi,
     sdk.csj,
     sdk.gdt,
+    sdk.menta,
+    sdk.nad,
+    sdk.octopus,
     sdk.pangle,
+    sdk.qumeng,
     sdk.ubix,
     sdk.meishu,
   ],
@@ -305,11 +395,13 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   ],
   "com.baidu.youavideo": [
     sdk.baidu,
+    sdk.bdnc,
     sdk.beizi,
     sdk.csj,
     sdk.cxh,
     sdk.gdt,
     sdk.jd,
+    sdk.nad,
     sdk.meishu,
   ],
   "com.banjixiaoguanjia.app": [
@@ -322,12 +414,12 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     sdk.meishu,
   ],
   "com.bctec.lijing": [
-    skip("FTAdSplashDountDownView", "FTAdCountDownView"),
     sdk.baidu,
     sdk.beizi,
     sdk.csj,
     sdk.gdt,
     sdk.kuaishou,
+    sdk.oneAd,
   ],
   "com.bjbdc.jingtong": [sdk.xhLaunchAd],
   "com.boohee.food": [
@@ -347,13 +439,15 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.bytedance.LifeServiceMerchant": [sdk.bytedance],
   "com.bytedance.ee.lark": [sdk.bytedance],
   "com.cainiao.cnwireless": [
+    // The skip buttons are siblings of the splash view, not inside it.
     {
       class: "UIButton",
-      label: /^跳过/,
-      within: { class: "CNGLaunchSplashView" },
+      label: /^\s*跳过/,
+      within: { has: { class: /^CNGLaunchSplash(?:Image|Video)View$/ } },
     },
     sdk.csj,
     sdk.gdt,
+    sdk.oneAd,
     sdk.ubix,
     sdk.meishu,
   ],
@@ -401,16 +495,30 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   ],
   "com.cmcc.zhihuiguanjia": [skip("DspSkipButton"), sdk.cxjs],
   "com.cnpc.iccard.query.app": [sdk.csj],
-  "com.coolapk.app": [sdk.csj, sdk.gdt],
-  "com.danlan.xiaolan": [sdk.baidu, sdk.csj, sdk.gdt, sdk.kuaishou],
+  "com.coolapk.app": [
+    // The app's own splash: "跳过", then "跳过5" counting down.
+    {
+      class: "UIButton",
+      label: /^跳过\d*$/,
+      within: { class: "CoolMarket.CoolapkGMSplashView" },
+    },
+    sdk.csj,
+    sdk.gdt,
+    sdk.taku,
+    sdk.tanx,
+  ],
+  "com.danlan.xiaolan": [
+    // Blued's own splash: "<localized skip><n>", e.g. "跳过5".
+    { class: "UIButton", label: /^(?:跳过|跳過|Skip) ?\d{1,2}$/i },
+    sdk.baidu,
+    sdk.csj,
+    sdk.gdt,
+    sdk.kuaishou,
+  ],
   "com.data4sports.app": [
     skip("DPro.DPSplashSkipVU"),
-    {
-      class: "UILabel",
-      label: /跳过/,
-      within: { class: /^(QMSplashView|QuMengSplashView)$/ },
-    },
     sdk.gdt,
+    sdk.qumeng,
     sdk.sigmob,
   ],
   "com.didapinche.taxi": [sdk.baidu, sdk.beizi, sdk.csj, sdk.gdt, sdk.meishu],
@@ -440,8 +548,10 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     sdk.jd,
     sdk.jiguang,
     sdk.kuaishou,
+    sdk.lingye,
     sdk.mintegral,
     sdk.nangua,
+    sdk.oneAd,
     sdk.sigmob,
     sdk.tobid,
     sdk.ubix,
@@ -524,11 +634,11 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.intsig.CamScannerLite": [sdk.gdt],
   "com.ioubo.ienterprise": [sdk.xhLaunchAd],
   "com.ireadercity.weather": [
-    skip("FTAdSplashDountDownView", "FTAdCountDownView"),
     sdk.baidu,
     sdk.csj,
     sdk.gdt,
     sdk.kuaishou,
+    sdk.oneAd,
   ],
   "com.jd.jinrong": [
     { class: "UIButton", parent: { class: "JRRootWindow" } },
@@ -663,14 +773,11 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   ],
   "com.linggan.xiyou": [sdk.csj, sdk.gdt, sdk.kuaishou],
   "com.lu.ashionweather": [
-    skip(
-      "AShionWeather.AdsLaunchSkipButtonView",
-      "TXAdCountDownView",
-      "WESkipBtnView",
-    ),
+    skip("AShionWeather.AdsLaunchSkipButtonView", "WESkipBtnView"),
     sdk.baidu,
     sdk.csj,
     sdk.gdt,
+    sdk.tanx,
   ],
   "com.manwaquick.manyuesk": [sdk.csj],
   "com.maploc.niupaopao": [sdk.csj],
@@ -710,6 +817,7 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.meitu.whee": [skip("MTBSkipButton"), sdk.csj, sdk.gdt],
   "com.meitu.wink": [skip("MTBSkipButton")],
   "com.meituan.imerchantbiz": [image("screen_skip")],
+  "com.meituan.imovie": [{ class: "UIButton", label: /^\d+秒跳过$/ }],
   "com.meta.leyuan": [
     sdk.baidu,
     sdk.beizi,
@@ -796,16 +904,11 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     sdk.meishu,
   ],
   "com.qingzhou.sportpro": [
-    { class: "UILabel", label: "跳过", within: { class: "CJSplashView" } },
-    {
-      class: "UIButton",
-      label: /^跳过/,
-      within: { class: "LingYeFSplashAdView" },
-    },
     sdk.cjzf,
     sdk.csj,
     sdk.gdt,
     sdk.kuaishou,
+    sdk.lingye,
     sdk.meishu,
   ],
   "com.qiyi.iphone": [sdk.gdt],
@@ -834,6 +937,8 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     sdk.gdt,
     sdk.kuaishou,
   ],
+  // XHLaunchAd port with its own button: "5 跳过", then a bare "跳过".
+  "com.ruanmei.ithome": [{ class: "RMUIButton", label: /^(?:\d+ )?跳过$/ }],
   "com.saiku.CoolMatch": [
     { class: "UIButton", label: /^(?:\d+\s*)?跳过(?:\s*\d+)?$/ },
   ],
@@ -963,12 +1068,10 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
       within: { class: "SMFullWindowAdView" },
     },
     {
-      class: /^(?:UIButton|UILabel)$/,
-      label: "跳过",
+      class: "UIButton",
+      label: /^跳过 \d+$/,
       within: { class: "ROIPSplashAdView" },
     },
-    sdk.csj,
-    sdk.gdt,
     sdk.jiguang,
   ],
   "com.soulapp.cn": [sdk.csj, sdk.gdt, sdk.jd],
@@ -980,10 +1083,12 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.ss.iphone.ugc.aweme.livepro": [sdk.bytedance],
   "com.ss.iphone.ugc.lifeservices": [sdk.bytedance],
   "com.taobao.fleamarket": [
+    // A label with its own tap: "跳过广告 3" when the ad has a landing page,
+    // otherwise "跳过 3".
     {
       class: "UILabel",
-      label: /^跳过广告 \d+$/,
-      within: { class: "FishAd.FishSplashAdView" },
+      label: /^跳过(?:广告)? \d+$/,
+      within: { class: /^FishAd\.(?:FishSplashAdView|ToCSplashAdView)$/ },
     },
     sdk.baidu,
     sdk.beizi,
@@ -1005,7 +1110,15 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.taobao.travel": [sdk.baidu, sdk.csj, sdk.gdt, sdk.sdm],
   "com.taofang.iphone": [sdk.csj],
   "com.tencent.QQKSong": [sdk.tencent],
-  "com.tencent.QQMusic": [sdk.tencent],
+  "com.tencent.QQMusic": [
+    // QQ音乐's own "跳过" button, in its own splash window and as the AMS
+    // splash's custom skip view. With an enlarged hit area it is a disabled
+    // button inside an untitled one.
+    { class: "UIButton", label: "跳过", within: { class: "FlashWindow" } },
+    // TME's operational splash.
+    { class: "UIButton", identifier: "闪屏广告跳过" },
+    sdk.tencent,
+  ],
   "com.tencent.ied.app.comic": [sdk.csj, sdk.tencent],
   "com.tencent.info": [
     skip(
@@ -1096,15 +1209,19 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   "com.wanhang.school": [sdk.baidu, sdk.csj, sdk.gdt, sdk.jd, sdk.kuaishou],
   "com.wdk.hmxs": [skip("FFAdSkipButton")],
   "com.weibo.international": [
+    // Weibo's own splash: "跳过" is drawn into the button's image.
+    { class: "UIButton", parent: { class: "WBAdSdkFlashAdView" } },
     {
       class: "UIButton",
       label: /^跳过/,
       within: { class: /^(?:CYTSplashAdSkipView|LYCustomSkipOrCloseView)$/ },
     },
-    { label: /^跳过/, within: { class: "QuMengSplashView" } },
+    // OSET's own splash: "跳过5s", then a bare "跳过" for videos.
+    { class: "OSETAPICloseButton", label: /^跳过(?:\d+s)?$/ },
     sdk.csj,
     sdk.gdt,
     sdk.kuaishou,
+    sdk.qumeng,
     sdk.meishu,
   ],
   "com.wenyu.bodian": [sdk.csj, sdk.tencent],
@@ -1130,12 +1247,17 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   ],
   "com.wondertek.hecmccmobile": [sdk.csj, sdk.gdt],
   "com.wuba.zhuanzhuan": [
+    // On the root view of the launch window: "跳过 3" down to "跳过 0", or a
+    // bare "跳过" while a video splash loads. Other pages have bare "跳过"
+    // buttons too, so stay on a window's root view.
     {
       class: "UIButton",
-      label: "跳过",
-      within: { class: "ZZInterestCollectView" },
+      label: /^跳过(?: \d+)?$/,
+      parent: {
+        class: "UIView",
+        parent: { class: /^(?:UIWindow|UIDropShadowView)$/ },
+      },
     },
-    { class: "UIButton", label: "zz new media alert close" },
   ],
   "com.xhey.XCamera": [
     skip(
@@ -1197,7 +1319,12 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     sdk.cxjs,
     sdk.meishu,
   ],
-  "com.xingin.discover": [skip("XYPHSplashAdsSkipButton")],
+  "com.xingin.discover": [
+    // A plain view with a tap gesture; its "跳过广告 5" title is drawn by a
+    // disabled button inside it.
+    skip("XYPHSplashAdsSkipButton"),
+    { class: "XYPHSplashCountDownButton", label: /跳过/ },
+  ],
   "com.xs.fm": [sdk.bytedance],
   "com.xt.retouch": [
     skip("LVUniteAd.SelfRenderSplashAdSkipButton"),
@@ -1313,9 +1440,9 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
   ],
   "com.zhibo8.tenyears": [
     skip("ZBSplashSkipButton"),
-    skip("TXAdCountDownView"),
     sdk.csj,
     sdk.gdt,
+    sdk.tanx,
   ],
   "com.zhihu.ios": [
     { class: "_TtCC7ZHADSDK8LaunchAD16LaunchADSkipView" },
@@ -1482,6 +1609,14 @@ export const sdkCloseRules: Close[] = Object.values(sdkClose).flat();
 
 export const closeRules: Record<string, (Close | Close[])[]> = {
   // generated:closeRules
+  // The home 营销弹窗, next to its "不再弹出" checkbox.
+  CtClient: [
+    {
+      class: "UIButton",
+      label: "关闭",
+      parent: { has: { class: "ESUserActivityVCtlerSelectBtnView" } },
+    },
+  ],
   "Letarrow.QTimes": [
     sdkClose.beizi,
     sdkClose.csj,
@@ -1661,6 +1796,15 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     sdkClose.beizi,
     sdkClose.csj,
   ],
+  "com.autonavi.amap": [
+    // The home message box popup; the button's label is set explicitly.
+    { class: "NMBaseButton", within: { class: "NMPopUpMessageView" } },
+    // The 广告 bar left on the map after the splash.
+    {
+      label: /common[\s_-]*messageview[\s_-]*close/i,
+      within: { class: "WINOperationBgView" },
+    },
+  ],
   "com.baidu.BaiduMobile": [
     closeIn("BBADHACNYPendantView", "bbadha_pendant_close"),
     closeIn("BBAFlowVideoAdFullScreenFloatView", "bdp_flow_video_ad_close"),
@@ -1690,7 +1834,11 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     closeIn("Adx407SheetLottieView", "home_imp_close"),
     sdkClose.csj,
   ],
+  "com.baidu.inputMethod": [
+    closeIn("BISettingHomeActivityView", "sh_activity_close"),
+  ],
   "com.baidu.map": [
+    closeIn("BMFloatAdsView", "ads_close"),
     sdkClose.csj,
     sdkClose.kuaishou,
     sdkClose.meishu,
@@ -1703,6 +1851,11 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
       "novel_adfree_popup_close_night",
     ),
     closeIn("BDPanCWPromotionAlertView", "cw_root_page_promotion_close"),
+    // Home operation, activity and commerce popups.
+    {
+      class: "BDPanExpandButton",
+      label: /^pop[\s_-]*close(?:[\s_-]*commerce)?$/i,
+    },
     sdkClose.beizi,
     sdkClose.csj,
     sdkClose.meishu,
@@ -1780,6 +1933,10 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     },
     skip("CNLogisticsDetailNewBannerCloseButton"),
     closeIn("CNGHomeBottomFloatView", "homepage_bottom_float_close"),
+    // Home real-time marketing messages.
+    { label: label("RTMIAM_关闭icon") },
+    { label: label("RTMIAM_关闭带底") },
+    { label: label("RTMIAM_全图关闭") },
     sdkClose.csj,
     sdkClose.meishu,
   ],
@@ -2054,6 +2211,17 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     sdkClose.qumeng,
   ],
   "com.hunantv.imgotv": [sdkClose.beizi, sdkClose.csj],
+  "com.hupu.games.pro": [
+    {
+      label: /(?:^|[\/\s])ad[\s_-]*pop[\s_-]*close(?:[\s_-]*night)?$/i,
+      within: {
+        class:
+          /^HCADManager\.HCAD(?:NormalPopView|FloatingPopView|CommonInterstitialAPI(?:Image|Video)View)$/,
+      },
+    },
+    sdkClose.csj,
+    sdkClose.hc,
+  ],
   "com.hupu.shihuo": [
     closeIn(
       "SHGoodsDetailModules.SHSubsidyCouponPop",
@@ -2332,6 +2500,13 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     closeIn("MAYADHomePopADView", "MAYAD_coupon_close_new"),
     closeIn("MAYADCouponListView", "MAYAD_coupon_close_new"),
     closeIn("MAYSDMovieEffectPopupView", "maysd_effectPop_close"),
+    // The home video popup: "跳过" and "5s" are separate labels over an
+    // untitled button.
+    {
+      class: "UILabel",
+      label: "跳过",
+      within: { class: "MAYHomeVideoADView" },
+    },
   ],
   "com.meituan.itakeaway": [
     { label: "关闭", within: { class: "WMActivityAlertView" }, large: true },
@@ -2571,6 +2746,10 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     closeIn("HYHLPopManager", "homePopCloseButton"),
     closeIn("HYFindPopManager", "homePopCloseButton"),
   ],
+  "com.smzdm.client.ios": [
+    { class: "UIButton", label: /^intertitial[\s_-]*close$/i },
+    sdkClose.csj,
+  ],
   "com.sobeyCloud.wangjie.kaiqiu": [
     closeIn("NBallGlobalAdsPopupView", "popup_colse_global"),
     closeIn("NBallNewUserGiftSuspendView", "home_suspend_close"),
@@ -2605,7 +2784,13 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     closeIn("ZCNewUserCouponPackageAlertView", "zc_home_coupon_success_close"),
   ],
   "com.taobao.etaocoupon": [closeIn("UNWMarketingPopUpView", "cm_ad_close")],
-  "com.taobao.fleamarket": [sdkClose.beizi, sdkClose.csj, sdkClose.kuaishou],
+  "com.taobao.fleamarket": [
+    // PopLayer's native close: an image view named "poplayer_close@2x.png".
+    { label: /^poplayer[\s_-]*close(?:@2x)?(?:\.png)?$/i },
+    sdkClose.beizi,
+    sdkClose.csj,
+    sdkClose.kuaishou,
+  ],
   "com.taobao.live": [
     closeIn("TBLHLivePopView", "home_poplayer_close"),
     closeIn("TBLHLivePopViewV2", "home_poplayer_close"),
@@ -2633,6 +2818,13 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     sdkClose.csj,
   ],
   "com.tencent.QQKSong": [sdkClose.tmead],
+  // The 免费听 interstitial: the close button is a sibling of the ad view.
+  "com.tencent.QQMusic": [
+    {
+      class: "UIButton",
+      parent: { has: { class: "TMEAdExpressInterstitialView" } },
+    },
+  ],
   "com.tencent.gamehelper.pg": [
     closeIn("PGAdWidgetWindow", "cg_globalBtn_close"),
   ],
@@ -2813,13 +3005,24 @@ export const closeRules: Record<string, (Close | Close[])[]> = {
     closeIn(
       "ZZMPageAlertView",
       "alertWindow_close",
+      "common_close_icon",
       "zz_new_media_alert_close",
       "zz_new_media_recalluser_coupon_alert_close",
+      "zz_newuser_close",
+      "zz_alert_posion_close",
       "pop_win_close_but_icon",
       "close_text_o",
       "homeOrderClos_Icon",
     ),
     closeIn("ZZHomePopupNewUserView", "home_popup_new_user_close_icon"),
+    // The full-screen home popup shown instead of a splash: an image close
+    // button, or "跳过 N" for videos.
+    closeIn("zhuanzhuan.ZZFullScreenPopupView", "zz_reach_window_close"),
+    {
+      class: "UIButton",
+      label: /^跳过(?: \d+)?$/,
+      within: { class: "zhuanzhuan.ZZFullScreenPopupView" },
+    },
   ],
   "com.xdsh.ximaoer": [
     {

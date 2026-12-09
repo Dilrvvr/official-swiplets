@@ -32,7 +32,7 @@ import { actions, exit } from "@swipt/api/swiplet";
 
 import locales from "../locales.json";
 import type extension from "./extension";
-import { readAccounts, writeAccounts, type Account } from "./storage";
+import type { Account } from "./storage";
 
 const table: Record<string, Partial<typeof locales.en>> = locales;
 const strings: typeof locales.en = Object.assign(
@@ -43,30 +43,34 @@ const strings: typeof locales.en = Object.assign(
     .reverse(),
 );
 
-const { switchAccount } = actions<typeof extension>();
+const {
+  listAccounts,
+  addAccount,
+  removeAccount,
+  switchAccount,
+  switchToDeviceAccount,
+} = actions<typeof extension>();
 
 const device = "";
 
 export default function App() {
-  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [accounts, setAccounts] = useState<string[]>([]);
   const [adding, setAdding] = useState(false);
   const [sheet, setSheet] = useState(0);
   const [switching, setSwitching] = useState<string | null>(null);
+  const refresh = () =>
+    listAccounts().then(setAccounts, (error: Error) => console.error(error));
   useEffect(() => {
-    readAccounts().then(setAccounts, (error: Error) => console.error(error));
+    refresh();
   }, []);
-  const save = (next: Account[]) => {
-    setAccounts(next);
-    writeAccounts(next).catch((error: Error) => console.error(error));
-  };
   const add = (account: Account) => {
-    save([
-      ...accounts.filter(
-        (it) => it.email.toLowerCase() !== account.email.toLowerCase(),
-      ),
-      account,
-    ]);
     setAdding(false);
+    addAccount(account)
+      .then(refresh, (error: Error) => console.error(error));
+  };
+  const remove = (email: string) => {
+    removeAccount({ email })
+      .then(refresh, (error: Error) => console.error(error));
   };
   const openAdd = () => {
     setSheet(sheet + 1);
@@ -74,7 +78,7 @@ export default function App() {
   };
   const run = (email: string) => {
     setSwitching(email);
-    switchAccount(email === device ? undefined : { email })
+    (email === device ? switchToDeviceAccount() : switchAccount({ email }))
       .catch(reportError)
       .finally(() => setSwitching(null));
   };
@@ -111,19 +115,15 @@ export default function App() {
               }
             >
               {row(device, strings.deviceAccount)}
-              {accounts.map((account) => (
-                <SwipeActions key={account.email}>
-                  {row(account.email, account.email)}
+              {accounts.map((email) => (
+                <SwipeActions key={email}>
+                  {row(email, email)}
                   <SwipeActions.Actions>
                     <Button
                       label={strings.delete}
                       systemImage="trash"
                       role="destructive"
-                      onPress={() =>
-                        save(
-                          accounts.filter((it) => it.email !== account.email),
-                        )
-                      }
+                      onPress={() => remove(email)}
                     />
                   </SwipeActions.Actions>
                 </SwipeActions>
