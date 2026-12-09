@@ -1,4 +1,3 @@
-import type { Rect } from "@swipt/api";
 import * as accessibility from "@swipt/api/ios/accessibility";
 import type {
   AccessibilityElement,
@@ -7,17 +6,20 @@ import type {
 } from "@swipt/api/ios/accessibility";
 import * as device from "@swipt/api/ios/device";
 import * as input from "@swipt/api/ios/input";
-import { open as openScreen } from "@swipt/api/ios/screen";
 import { defineAction, defineExtension, type Schema } from "@swipt/api/swiplet";
 
-import { readAccounts, type Account } from "./storage";
+import {
+  deleteAccount,
+  findAccount,
+  readAccounts,
+  saveAccount,
+  type Account,
+} from "./storage";
 
 const app = "com.apple.Preferences";
 type Screen = { width: number; height: number };
 
 const tapTimeoutMs = 3_000;
-const backButtonInset = 42;
-const signOutButtonWidth = 140;
 const sheetRetryMs = 800;
 // Measured on iOS 27.2 (24B115): an alert takes taps from 450 to 460 ms after the tap that presents it, however its
 // pixels move, and the sign-out button takes them 100 ms after the row tap, while its title still slides in.
@@ -27,38 +29,75 @@ const alertPresentMs = 500;
 const launchPresentMs = 550;
 const signOutMs = 5_000;
 const signOutButtonWaitMs = 2_000;
-const signOutButtonChange = 1 / 5000;
 
 type SwitchResult = "signedIn" | "needsAttention";
 
-const jsonSchema = {
-  type: ["object", "null"],
+const emailJsonSchema = {
+  type: "object",
   properties: {
     email: {
       type: "string",
-      description:
-        "The Apple Account to sign in with; the iCloud account when it is missing.",
-    },
-    password: {
-      type: "string",
-      description: "The password; the saved one when it is missing.",
+      description: "The saved Apple Account email.",
     },
   },
+  required: ["email"],
   additionalProperties: false,
 };
 
-const account: Schema<
-  { email?: string; password?: string } | null | undefined,
-  { email: string; password?: string } | null
-> = {
+const emailInput: Schema<{ email: string }> = {
   "~standard": {
     version: 1,
     vendor: "switch-app-store-account",
     validate(value) {
-      if (value === undefined || value === null) {
-        return { value: null };
+      if (value === null || typeof value !== "object" || Array.isArray(value)) {
+        return { issues: [{ message: "expected an object with email" }] };
       }
-      if (typeof value !== "object" || Array.isArray(value)) {
+      const { email, ...rest } = value as Record<string, unknown>;
+      const extra = Object.keys(rest);
+      if (extra.length > 0) {
+        return {
+          issues: extra.map((key) => ({
+            message: "unknown property",
+            path: [key],
+          })),
+        };
+      }
+      if (typeof email !== "string" || email.trim() === "") {
+        return {
+          issues: [{ message: "expected a non-empty string", path: ["email"] }],
+        };
+      }
+      return { value: { email: email.trim() } };
+    },
+    jsonSchema: {
+      input: () => emailJsonSchema,
+      output: () => emailJsonSchema,
+    },
+  },
+};
+
+const credentialsJsonSchema = {
+  type: "object",
+  properties: {
+    email: {
+      type: "string",
+      description: "The Apple Account email.",
+    },
+    password: {
+      type: "string",
+      description: "The Apple Account password.",
+    },
+  },
+  required: ["email", "password"],
+  additionalProperties: false,
+};
+
+const credentialsInput: Schema<Account> = {
+  "~standard": {
+    version: 1,
+    vendor: "switch-app-store-account",
+    validate(value) {
+      if (value === null || typeof value !== "object" || Array.isArray(value)) {
         return {
           issues: [{ message: "expected an object with email and password" }],
         };
@@ -73,25 +112,43 @@ const account: Schema<
           })),
         };
       }
-      if (email === undefined || email === "") {
-        return { value: null };
-      }
-      if (typeof email !== "string") {
-        return { issues: [{ message: "expected a string", path: ["email"] }] };
-      }
-      if (password === undefined || password === "") {
-        return { value: { email } };
-      }
-      if (typeof password !== "string") {
+      if (typeof email !== "string" || email.trim() === "") {
         return {
-          issues: [{ message: "expected a string", path: ["password"] }],
+          issues: [{ message: "expected a non-empty string", path: ["email"] }],
         };
       }
-      return { value: { email, password } };
+      if (typeof password !== "string" || password === "") {
+        return {
+          issues: [
+            { message: "expected a non-empty string", path: ["password"] },
+          ],
+        };
+      }
+      return { value: { email: email.trim(), password } };
     },
     jsonSchema: {
-      input: () => jsonSchema,
-      output: () => jsonSchema,
+      input: () => credentialsJsonSchema,
+      output: () => credentialsJsonSchema,
+    },
+  },
+};
+
+const accountListJsonSchema = {
+  type: "array",
+  items: { type: "string" },
+};
+
+const accountList: Schema<string[]> = {
+  "~standard": {
+    version: 1,
+    vendor: "switch-app-store-account",
+    validate: (value) =>
+      Array.isArray(value) && value.every((item) => typeof item === "string")
+        ? { value: value as string[] }
+        : { issues: [{ message: "expected an array of strings" }] },
+    jsonSchema: {
+      input: () => accountListJsonSchema,
+      output: () => accountListJsonSchema,
     },
   },
 };
@@ -113,10 +170,8 @@ const result: Schema<SwitchResult> = {
   },
 };
 
-const snapshot = async (signal: AbortSignal) => {
-  const taken = await accessibility.snapshot({ scope: "frontApp", signal });
-  return taken.app === app ? taken : null;
-};
+const snapshot = (signal: AbortSignal) =>
+  accessibility.snapshot({ scope: "frontApp", signal });
 
 const first = (
   scope: AccessibilitySnapshot | AccessibilityElement,
@@ -124,11 +179,20 @@ const first = (
 ) => scope.findAll(selector)[0] ?? null;
 
 const primaryAccount = { identifier: "com.apple.settings.primaryAppleAccount" };
+const appleAccountRow = { identifier: "APPLE_ACCOUNT_CONTACT" };
 const storeRow = { identifier: "STORE_SERVICE" };
 // Shows only while Media & Purchases is signed in.
 const subscriptionsRow = { identifier: "SUBSCRIPTIONS" };
-const faceIDCancel = {
+const authCancel: AccessibilitySelector = {
   identifier: "com.apple.localauthentication.ax.authentication.button.cancel",
+};
+const signOutButton: AccessibilitySelector = {
+  role: "button",
+  parent: {
+    role: "navigationBar",
+    not: { has: { role: "searchField" } },
+  },
+  not: { identifier: "BackButton" },
 };
 const buttonSheet = { role: "sheet", has: { role: "button" } };
 
@@ -180,54 +244,16 @@ const tapAlertButton = async (
   return true;
 };
 
-// Settings answers accessibility reads up to 1.3 s late while the account page loads (iOS 27.2 24B115). Its sign-out
-// button sits in the navigation bar, mirroring the back button.
-async function signOutButtonAppeared(
-  bar: Rect,
-  signal: AbortSignal,
-): Promise<boolean> {
-  const [x, y, width, height] = bar;
-  const region: Rect = [
-    x + width - signOutButtonWidth,
-    y,
-    signOutButtonWidth,
-    height,
-  ];
-  const limit = AbortSignal.any([
-    signal,
-    AbortSignal.timeout(signOutButtonWaitMs),
-  ]);
-  try {
-    const stream = await openScreen({ signal: limit });
-    try {
-      const before = (await stream.frames.get({ signal: limit })).crop(region);
-      for await (const frame of stream.frames.values({ signal: limit })) {
-        const difference = await frame
-          .crop(region)
-          .diff(before, { signal: limit });
-        if (difference.ratio >= signOutButtonChange) {
-          return true;
-        }
-      }
-      return false;
-    } finally {
-      await stream.close();
-    }
-  } catch (error) {
-    if (signal.aborted || !limit.aborted) {
-      throw error;
-    }
+async function signOutOnOpen(signal: AbortSignal): Promise<boolean> {
+  const button = await accessibility.find(
+    { app, ...signOutButton },
+    { timeoutMs: signOutButtonWaitMs, poll: true, signal },
+  );
+  if (button?.point === undefined) {
     return false;
   }
-}
-
-async function signOutOnOpen(bar: Rect, signal: AbortSignal): Promise<boolean> {
-  if (!(await signOutButtonAppeared(bar, signal))) {
-    return false;
-  }
-  const [x, y, width, height] = bar;
   const presentedAt = Date.now();
-  await input.tap([x + width - backButtonInset, y + height / 2], { signal });
+  await input.tap(button.point, { signal });
   return tapAlertButton(2, 1, presentedAt, signal);
 }
 
@@ -253,8 +279,8 @@ async function chooseAccount(
   let bottom: string | undefined;
   while (Date.now() < deadline) {
     const screen = await snapshot(signal);
-    if (screen === null) {
-      const cancel = await accessibility.find(faceIDCancel, { signal });
+    if (screen.app !== app) {
+      const cancel = first(screen, authCancel);
       if (cancel) {
         confirmed = false;
         if (fresh("faceID", sheetRetryMs)) {
@@ -298,7 +324,7 @@ async function chooseAccount(
     const confirming =
       confirmed && Date.now() - (done.get("confirm") ?? 0) < signOutMs;
     const row = first(screen, storeRow);
-    if (row) {
+    if (row && !row.offScreen) {
       // Signing out brings the account page back with Subscriptions for up to a second, and removing it moves the rows
       // below (iOS 27.3 24C5037i).
       const signedIn = first(screen, subscriptionsRow) !== null;
@@ -311,15 +337,10 @@ async function chooseAccount(
       confirmed = false;
       if (fresh("row")) {
         bottom = undefined;
-        // The iPad sidebar has a navigation bar of its own, holding the search field.
-        const bar = first(screen, {
-          role: "navigationBar",
-          not: { has: { role: "searchField" } },
-        })?.frame;
         const presentedAt = Date.now();
         await input.tap(row.point!, { signal });
         if (signedIn) {
-          if (bar && (await signOutOnOpen(bar, signal))) {
+          if (await signOutOnOpen(signal)) {
             confirmed = true;
             done.set("confirm", Date.now());
             done.delete("row");
@@ -343,13 +364,19 @@ async function chooseAccount(
       }
       continue;
     }
+    const anchor =
+      first(screen, appleAccountRow) ?? first(screen, subscriptionsRow);
+    if (anchor?.point && fresh("scroll", sheetRetryMs)) {
+      await input.drag(
+        [anchor.point[0], bounds.height * 0.7],
+        [anchor.point[0], bounds.height * 0.35],
+        { durationMs: 300, signal },
+      );
+      continue;
+    }
     // The sign-out button sits in the navigation bar while the account page loads, and ends the page once it has
     // loaded.
-    const signOut = first(screen, {
-      role: "button",
-      parent: { role: "navigationBar" },
-      not: { identifier: "BackButton" },
-    });
+    const signOut = first(screen, signOutButton);
     if (signOut) {
       if (fresh("signOut")) {
         const presentedAt = Date.now();
@@ -426,11 +453,21 @@ async function signIn(other: Account, signal: AbortSignal) {
 async function finish(signal: AbortSignal): Promise<SwitchResult> {
   const deadline = Date.now() + 120_000;
   let waiting: number | undefined;
+  let canceledAt = 0;
   while (Date.now() < deadline) {
     const screen = await snapshot(signal);
     let moving = false;
-    if (screen === null) {
-      await sleep(300, { signal });
+    if (screen.app !== app) {
+      const cancel = first(screen, authCancel);
+      if (cancel) {
+        moving = true;
+        if (Date.now() - canceledAt >= sheetRetryMs) {
+          canceledAt = Date.now();
+          await accessibility.perform(cancel, "press", { signal });
+        }
+      } else {
+        await sleep(300, { signal });
+      }
     } else {
       const row = first(screen, storeRow);
       const spinner = first(screen, { identifier: "SIGN_IN_SPINNER_VIEW" });
@@ -442,7 +479,7 @@ async function finish(signal: AbortSignal): Promise<SwitchResult> {
       });
       const prompted = first(screen, buttonSheet) || passwordPrompt(screen);
       if (
-        row &&
+        (row || first(screen, appleAccountRow)) &&
         first(screen, subscriptionsRow) &&
         !busy &&
         !form &&
@@ -460,48 +497,79 @@ async function finish(signal: AbortSignal): Promise<SwitchResult> {
   return "needsAttention";
 }
 
+async function switchTo(
+  other: Account | null,
+  signal: AbortSignal,
+): Promise<SwitchResult> {
+  const { screen: bounds } = await device.info({ signal });
+  await device.launchApplication(app, { restart: true, signal });
+  const launched = Date.now();
+  const primary = await accessibility.find(
+    { app, ...primaryAccount },
+    { timeoutMs: 10_000, poll: true, signal },
+  );
+  if (primary === null) {
+    throw new DOMException(
+      "Settings did not show the Apple Account",
+      "TimeoutError",
+    );
+  }
+  await sleep(launched + launchPresentMs - Date.now(), { signal });
+  await input.tap(primary.point!, { signal });
+  await chooseAccount(other, bounds, signal);
+  if (other !== null) {
+    await signIn(other, signal);
+  }
+  return finish(signal);
+}
+
 export default defineExtension({
   actions: {
+    listAccounts: defineAction({
+      title: "List Saved Accounts",
+      description: "Lists the saved Apple Account emails.",
+      output: accountList,
+      expose: ["shortcuts"],
+      async run() {
+        return (await readAccounts()).map((it) => it.email);
+      },
+    }),
+    addAccount: defineAction({
+      title: "Add Account",
+      description:
+        "Saves an Apple Account email and password, replacing any existing entry for the same email.",
+      input: credentialsInput,
+      expose: ["shortcuts"],
+      run: (account) => saveAccount(account),
+    }),
+    removeAccount: defineAction({
+      title: "Remove Account",
+      description: "Removes a saved Apple Account by email.",
+      input: emailInput,
+      expose: ["shortcuts"],
+      run: ({ email }) => deleteAccount(email),
+    }),
+    switchToDeviceAccount: defineAction({
+      title: "Switch to Device iCloud Account",
+      description:
+        "Signs Media & Purchases out and back in with the device's iCloud account.",
+      output: result,
+      expose: ["shortcuts"],
+      run: (_, { signal }) => switchTo(null, signal),
+    }),
     switchAccount: defineAction({
       title: "Switch App Store Account",
       description:
-        "Signs Media & Purchases out and back in, with the iCloud account when the input has no email, or with the email and its given or saved password.",
-      input: account,
+        "Signs Media & Purchases out and back in with a saved Apple Account.",
+      input: emailInput,
       output: result,
       expose: ["shortcuts"],
-      async run(given, { signal }) {
-        let other: Account | null = null;
-        if (given !== null) {
-          const password =
-            given.password ??
-            (await readAccounts()).find(
-              (it) => it.email.toLowerCase() === given.email.toLowerCase(),
-            )?.password;
-          if (password === undefined) {
-            throw new Error(`no password is saved for ${given.email}`);
-          }
-          other = { email: given.email, password };
+      async run({ email }, { signal }) {
+        const saved = await findAccount(email);
+        if (saved === undefined) {
+          throw new Error(`no account is saved for ${email}`);
         }
-        const { screen: bounds } = await device.info({ signal });
-        await device.launchApplication(app, { restart: true, signal });
-        const launched = Date.now();
-        const primary = await accessibility.find(
-          { app, ...primaryAccount },
-          { timeoutMs: 10_000, poll: true, signal },
-        );
-        if (primary === null) {
-          throw new DOMException(
-            "Settings did not show the Apple Account",
-            "TimeoutError",
-          );
-        }
-        await sleep(launched + launchPresentMs - Date.now(), { signal });
-        await input.tap(primary.point!, { signal });
-        await chooseAccount(other, bounds, signal);
-        if (other !== null) {
-          await signIn(other, signal);
-        }
-        return finish(signal);
+        return switchTo(saved, signal);
       },
     }),
   },
