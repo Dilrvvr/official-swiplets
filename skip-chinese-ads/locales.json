@@ -116,7 +116,7 @@
     "today": "今日",
     "yesterday": "昨日",
     "closePopups": "跳過廣告彈窗",
-    "closePopupsFooter": "比對啟動時出現嘅廣告彈窗並跳過。",
+    "closePopupsFooter": "比對啟動時出現的廣告彈窗並跳過。",
     "splashAd": "開屏廣告",
     "popupAd": "廣告彈窗",
     "timingDetected": "辨識廣告",
@@ -145,7 +145,14 @@
     "adaptedApp": "تطبيق مدعوم",
     "fuzzyMatch": "مطابقة تقريبية",
     "today": "اليوم",
-    "yesterday": "أمس"
+    "yesterday": "أمس",
+    "closePopups": "إغلاق الإعلانات المنبثقة",
+    "closePopupsFooter": "يتعرّف على الإعلانات المنبثقة التي تظهر عند انتقال التطبيق إلى الواجهة ويغلقها.",
+    "splashAd": "إعلان البدء",
+    "popupAd": "إعلان منبثق",
+    "timingDetected": "التعرّف على الإعلان",
+    "timingTapped": "الضغط",
+    "timingGone": "اختفاء الإعلان"
   },
   "bg": {
     "title": "Пропускане на реклами в китайски приложения",
@@ -169,7 +176,14 @@
     "adaptedApp": "Поддържано приложение",
     "fuzzyMatch": "Приблизително съвпадение",
     "today": "Днес",
-    "yesterday": "Вчера"
+    "yesterday": "Вчера",
+    "closePopups": "Затваряне на изскачащи реклами",
+    "closePopupsFooter": "Разпознава и затваря изскачащите реклами, показвани, когато приложение излезе на преден план.",
+    "splashAd": "Стартова реклама",
+    "popupAd": "Изскачаща реклама",
+    "timingDetected": "Разпознаване на рекламата",
+    "timingTapped": "Докосване",
+    "timingGone": "Изчезване на рекламата"
   },
   "bn": {
     "title": "চীনা অ্যাপের বিজ্ঞাপন স্কিপ করুন",
@@ -193,7 +207,14 @@
     "adaptedApp": "সমর্থিত অ্যাপ",
     "fuzzyMatch": "আনুমানিক মিল",
     "today": "আজ",
-    "yesterday": "গতকাল"
+    "yesterday": "গতকাল",
+    "closePopups": "পপআপ বিজ্ঞাপন বন্ধ করুন",
+    "closePopupsFooter": "অ্যাপ সামনে এলে দেখানো পপআপ বিজ্ঞাপন শনাক্ত করে বন্ধ করে।",
+    "splashAd": "স্প্ল্যাশ বিজ্ঞাপন",
+    "popupAd": "পপআপ বিজ্ঞাপন",
+    "timingDetected": "বিজ্ঞাপন শনাক্তকরণ",
+    "timingTapped": "ট্যাপ",
+    "timingGone": "বিজ্ঞাপন অদৃশ্য হওয়া"
   },
   "ca": {
     "title": "Omet els anuncis d’apps xineses",
@@ -217,7 +238,14 @@
     "adaptedApp": "App compatible",
     "fuzzyMatch": "Coincidència aproximada",
     "today": "Avui",
-    "yesterday": "Ahir"
+    "yesterday": "Ahir",
+    "closePopups": "Tancar anuncis emergents",
+    "closePopupsFooter": "Detecta i tanca els anuncis emergents que es mostren quan una app passa a primer pla.",
+    "splashAd": "Anunci d’inici",
+    "popupAd": "Anunci emergent",
+    "timingDetected": "Reconeixement de l’anunci",
+    "timingTapped": "Toc",
+    "timingGone": "Desaparició de l’anunci"
   },
   "cs": {
     "title": "Přeskakování reklam v čínských aplikacích",
@@ -241,7 +269,14 @@
     "adaptedApp": "Podporovaná aplikace",
     "fuzzyMatch": "Přibližná shoda",
     "today": "Dnes",
-    "yesterday": "Včera"
+    "yesterday": "Včera",
+    "closePopups": "Zavírání vyskakovacích reklam",
+    "closePopupsFooter": "Rozpozná a zavře vyskakovací reklamy zobrazené, když se aplikace dostane do popředí.",
+    "splashAd": "Úvodní reklama",
+    "popupAd": "Vyskakovací reklama",
+    "timingDetected": "Rozpoznání reklamy",
+    "timingTapped": "Klepnutí",
+    "timingGone": "Zmizení reklamy"
   },
   "da": {
     "title": "Spring kinesiske appreklamer over",
@@ -265,7 +300,14 @@
     "adaptedApp": "Understøttet app",
     "fuzzyMatch": "Omtrentligt match",
     "today": "I dag",
-    "yesterday": "I går"
+    "yesterday": "I går",
+    "closePopups": "Luk pop op-reklamer",
+    "closePopupsFooter": "Genkender og lukker pop op-reklamer, der vises, når en app kommer i forgrunden.",
+    "splashAd": "Opstartsreklame",
+    "popupAd": "Pop op-reklame",
+    "timingDetected": "Genkendelse af reklame",
+    "timingTapped": "Tryk",
+    "timingGone": "Reklamen forsvinder"
   },
   "de": {
     "title": "Chinesische App-Werbung überspringen",
@@ -289,7 +331,14 @@
     "adaptedApp": "Unterstützte App",
     "fuzzyMatch": "Unscharfe Übereinstimmung",
     "today": "Heute",
-    "yesterday": "Gestern"
+    "yesterday": "Gestern",
+    "closePopups": "Pop-up-Werbung schließen",
+    "closePopupsFooter": "Erkennt und schließt Pop-up-Werbung, die erscheint, wenn eine App in den Vordergrund wechselt.",
+    "splashAd": "Startwerbung",
+    "popupAd": "Pop-up-Werbung",
+    "timingDetected": "Erkennung der Werbung",
+    "timingTapped": "Tippen",
+    "timingGone": "Werbung verschwindet"
   },
   "el": {
     "title": "Παράλειψη διαφημίσεων κινεζικών εφαρμογών",
@@ -313,7 +362,14 @@
     "adaptedApp": "Υποστηριζόμενη εφαρμογή",
     "fuzzyMatch": "Κατά προσέγγιση αντιστοίχιση",
     "today": "Σήμερα",
-    "yesterday": "Χθες"
+    "yesterday": "Χθες",
+    "closePopups": "Κλείσιμο αναδυόμενων διαφημίσεων",
+    "closePopupsFooter": "Εντοπίζει και κλείνει τις αναδυόμενες διαφημίσεις που εμφανίζονται όταν μια εφαρμογή έρχεται στο προσκήνιο.",
+    "splashAd": "Διαφήμιση εκκίνησης",
+    "popupAd": "Αναδυόμενη διαφήμιση",
+    "timingDetected": "Αναγνώριση διαφήμισης",
+    "timingTapped": "Άγγιγμα",
+    "timingGone": "Εξαφάνιση διαφήμισης"
   },
   "es": {
     "title": "Saltar anuncios de apps chinas",
@@ -337,7 +393,14 @@
     "adaptedApp": "App compatible",
     "fuzzyMatch": "Coincidencia aproximada",
     "today": "Hoy",
-    "yesterday": "Ayer"
+    "yesterday": "Ayer",
+    "closePopups": "Cerrar anuncios emergentes",
+    "closePopupsFooter": "Detecta y cierra los anuncios emergentes que aparecen cuando una app pasa a primer plano.",
+    "splashAd": "Anuncio de inicio",
+    "popupAd": "Anuncio emergente",
+    "timingDetected": "Reconocimiento del anuncio",
+    "timingTapped": "Toque",
+    "timingGone": "Desaparición del anuncio"
   },
   "es-419": {
     "title": "Omitir anuncios de apps chinas",
@@ -361,7 +424,14 @@
     "adaptedApp": "App compatible",
     "fuzzyMatch": "Coincidencia aproximada",
     "today": "Hoy",
-    "yesterday": "Ayer"
+    "yesterday": "Ayer",
+    "closePopups": "Cerrar anuncios emergentes",
+    "closePopupsFooter": "Detecta y cierra los anuncios emergentes que aparecen cuando una app pasa a primer plano.",
+    "splashAd": "Anuncio de inicio",
+    "popupAd": "Anuncio emergente",
+    "timingDetected": "Reconocimiento del anuncio",
+    "timingTapped": "Toque",
+    "timingGone": "Desaparición del anuncio"
   },
   "fi": {
     "title": "Ohita kiinalaisten appien mainokset",
@@ -385,7 +455,14 @@
     "adaptedApp": "Tuettu appi",
     "fuzzyMatch": "Sumea vastaavuus",
     "today": "Tänään",
-    "yesterday": "Eilen"
+    "yesterday": "Eilen",
+    "closePopups": "Sulje ponnahdusmainokset",
+    "closePopupsFooter": "Tunnistaa ja sulkee ponnahdusmainokset, jotka näytetään, kun appi tulee etualalle.",
+    "splashAd": "Käynnistysmainos",
+    "popupAd": "Ponnahdusmainos",
+    "timingDetected": "Mainoksen tunnistus",
+    "timingTapped": "Napautus",
+    "timingGone": "Mainoksen katoaminen"
   },
   "fr": {
     "title": "Ignorer les pubs des apps chinoises",
@@ -409,7 +486,14 @@
     "adaptedApp": "App prise en charge",
     "fuzzyMatch": "Correspondance approximative",
     "today": "Aujourd’hui",
-    "yesterday": "Hier"
+    "yesterday": "Hier",
+    "closePopups": "Fermer les pubs pop-up",
+    "closePopupsFooter": "Détecte et ferme les pubs pop-up affichées lorsqu’une app passe au premier plan.",
+    "splashAd": "Pub au lancement",
+    "popupAd": "Pub pop-up",
+    "timingDetected": "Reconnaissance de la pub",
+    "timingTapped": "Toucher",
+    "timingGone": "Disparition de la pub"
   },
   "fr-CA": {
     "title": "Ignorer les pubs des apps chinoises",
@@ -433,7 +517,14 @@
     "adaptedApp": "App prise en charge",
     "fuzzyMatch": "Correspondance approximative",
     "today": "Aujourd’hui",
-    "yesterday": "Hier"
+    "yesterday": "Hier",
+    "closePopups": "Fermer les pubs pop-up",
+    "closePopupsFooter": "Détecte et ferme les pubs pop-up affichées lorsqu’une app passe au premier plan.",
+    "splashAd": "Pub au lancement",
+    "popupAd": "Pub pop-up",
+    "timingDetected": "Reconnaissance de la pub",
+    "timingTapped": "Toucher",
+    "timingGone": "Disparition de la pub"
   },
   "gu": {
     "title": "ચાઇનીઝ ઍપની જાહેરાતો સ્કિપ કરો",
@@ -457,7 +548,14 @@
     "adaptedApp": "સપોર્ટેડ ઍપ",
     "fuzzyMatch": "અંદાજિત મેળ",
     "today": "આજે",
-    "yesterday": "ગઈકાલે"
+    "yesterday": "ગઈકાલે",
+    "closePopups": "પૉપઅપ જાહેરાતો બંધ કરો",
+    "closePopupsFooter": "ઍપ આગળ આવે ત્યારે દેખાતી પૉપઅપ જાહેરાતો ઓળખીને બંધ કરે છે.",
+    "splashAd": "સ્પ્લેશ જાહેરાત",
+    "popupAd": "પૉપઅપ જાહેરાત",
+    "timingDetected": "જાહેરાતની ઓળખ",
+    "timingTapped": "ટૅપ",
+    "timingGone": "જાહેરાત અદૃશ્ય થવી"
   },
   "he": {
     "title": "דילוג על פרסומות ביישומים סיניים",
@@ -481,7 +579,14 @@
     "adaptedApp": "יישום נתמך",
     "fuzzyMatch": "התאמה משוערת",
     "today": "היום",
-    "yesterday": "אתמול"
+    "yesterday": "אתמול",
+    "closePopups": "סגירת פרסומות קופצות",
+    "closePopupsFooter": "מזהה וסוגר פרסומות קופצות שמוצגות כאשר יישום עובר לחזית.",
+    "splashAd": "פרסומת פתיחה",
+    "popupAd": "פרסומת קופצת",
+    "timingDetected": "זיהוי הפרסומת",
+    "timingTapped": "הקשה",
+    "timingGone": "היעלמות הפרסומת"
   },
   "hi": {
     "title": "चीनी ऐप्स के विज्ञापन स्किप करें",
@@ -505,7 +610,14 @@
     "adaptedApp": "समर्थित ऐप",
     "fuzzyMatch": "अनुमानित मिलान",
     "today": "आज",
-    "yesterday": "कल"
+    "yesterday": "कल",
+    "closePopups": "पॉपअप विज्ञापन बंद करें",
+    "closePopupsFooter": "ऐप के सामने आने पर दिखने वाले पॉपअप विज्ञापनों को पहचानकर बंद करता है।",
+    "splashAd": "स्प्लैश विज्ञापन",
+    "popupAd": "पॉपअप विज्ञापन",
+    "timingDetected": "विज्ञापन की पहचान",
+    "timingTapped": "टैप",
+    "timingGone": "विज्ञापन का गायब होना"
   },
   "hr": {
     "title": "Preskoči oglase u kineskim aplikacijama",
@@ -529,7 +641,14 @@
     "adaptedApp": "Podržana aplikacija",
     "fuzzyMatch": "Približno podudaranje",
     "today": "Danas",
-    "yesterday": "Jučer"
+    "yesterday": "Jučer",
+    "closePopups": "Zatvaranje skočnih oglasa",
+    "closePopupsFooter": "Prepoznaje i zatvara skočne oglase koji se prikazuju kada aplikacija dođe u prvi plan.",
+    "splashAd": "Početni oglas",
+    "popupAd": "Skočni oglas",
+    "timingDetected": "Prepoznavanje oglasa",
+    "timingTapped": "Dodir",
+    "timingGone": "Nestanak oglasa"
   },
   "hu": {
     "title": "Kínai appreklámok átugrása",
@@ -553,7 +672,14 @@
     "adaptedApp": "Támogatott app",
     "fuzzyMatch": "Közelítő egyezés",
     "today": "Ma",
-    "yesterday": "Tegnap"
+    "yesterday": "Tegnap",
+    "closePopups": "Felugró hirdetések bezárása",
+    "closePopupsFooter": "Felismeri és bezárja az app előtérbe kerülésekor megjelenő felugró hirdetéseket.",
+    "splashAd": "Indítási hirdetés",
+    "popupAd": "Felugró hirdetés",
+    "timingDetected": "Hirdetés felismerése",
+    "timingTapped": "Koppintás",
+    "timingGone": "Hirdetés eltűnése"
   },
   "id": {
     "title": "Lewati Iklan App Tiongkok",
@@ -577,7 +703,14 @@
     "adaptedApp": "App Didukung",
     "fuzzyMatch": "Kecocokan Perkiraan",
     "today": "Hari Ini",
-    "yesterday": "Kemarin"
+    "yesterday": "Kemarin",
+    "closePopups": "Tutup Iklan Pop-up",
+    "closePopupsFooter": "Mencocokkan dan menutup iklan pop-up yang muncul saat app beralih ke latar depan.",
+    "splashAd": "Iklan Pembuka",
+    "popupAd": "Iklan Pop-up",
+    "timingDetected": "Pengenalan iklan",
+    "timingTapped": "Ketukan",
+    "timingGone": "Iklan menghilang"
   },
   "it": {
     "title": "Salta gli annunci delle app cinesi",
@@ -601,7 +734,14 @@
     "adaptedApp": "App supportata",
     "fuzzyMatch": "Corrispondenza approssimativa",
     "today": "Oggi",
-    "yesterday": "Ieri"
+    "yesterday": "Ieri",
+    "closePopups": "Chiudi annunci pop-up",
+    "closePopupsFooter": "Riconosce e chiude gli annunci pop-up mostrati quando un’app passa in primo piano.",
+    "splashAd": "Annuncio di avvio",
+    "popupAd": "Annuncio pop-up",
+    "timingDetected": "Riconoscimento annuncio",
+    "timingTapped": "Tocco",
+    "timingGone": "Scomparsa annuncio"
   },
   "ja": {
     "title": "中国アプリの広告をスキップ",
@@ -656,7 +796,14 @@
     "adaptedApp": "Қолдау көрсетілетін қолданба",
     "fuzzyMatch": "Шамамен сәйкестік",
     "today": "Бүгін",
-    "yesterday": "Кеше"
+    "yesterday": "Кеше",
+    "closePopups": "Қалқымалы жарнамаларды жабу",
+    "closePopupsFooter": "Қолданба алдыңғы планға шыққанда көрсетілетін қалқымалы жарнамаларды анықтап, жабады.",
+    "splashAd": "Іске қосу жарнамасы",
+    "popupAd": "Қалқымалы жарнама",
+    "timingDetected": "Жарнаманы анықтау",
+    "timingTapped": "Түрту",
+    "timingGone": "Жарнаманың жоғалуы"
   },
   "kn": {
     "title": "ಚೈನೀಸ್ ಆ್ಯಪ್ ಜಾಹೀರಾತುಗಳನ್ನು ಸ್ಕಿಪ್ ಮಾಡಿ",
@@ -680,7 +827,14 @@
     "adaptedApp": "ಬೆಂಬಲಿತ ಆ್ಯಪ್",
     "fuzzyMatch": "ಅಂದಾಜು ಹೊಂದಾಣಿಕೆ",
     "today": "ಇಂದು",
-    "yesterday": "ನಿನ್ನೆ"
+    "yesterday": "ನಿನ್ನೆ",
+    "closePopups": "ಪಾಪ್‌ಅಪ್ ಜಾಹೀರಾತುಗಳನ್ನು ಮುಚ್ಚಿ",
+    "closePopupsFooter": "ಆ್ಯಪ್ ಮುಂಭಾಗಕ್ಕೆ ಬಂದಾಗ ಕಾಣಿಸುವ ಪಾಪ್‌ಅಪ್ ಜಾಹೀರಾತುಗಳನ್ನು ಗುರುತಿಸಿ ಮುಚ್ಚುತ್ತದೆ.",
+    "splashAd": "ಸ್ಪ್ಲ್ಯಾಶ್ ಜಾಹೀರಾತು",
+    "popupAd": "ಪಾಪ್‌ಅಪ್ ಜಾಹೀರಾತು",
+    "timingDetected": "ಜಾಹೀರಾತು ಗುರುತಿಸುವಿಕೆ",
+    "timingTapped": "ಟ್ಯಾಪ್",
+    "timingGone": "ಜಾಹೀರಾತು ಕಣ್ಮರೆ"
   },
   "ko": {
     "title": "중국 앱 광고 건너뛰기",
@@ -704,7 +858,14 @@
     "adaptedApp": "지원 앱",
     "fuzzyMatch": "유사 일치",
     "today": "오늘",
-    "yesterday": "어제"
+    "yesterday": "어제",
+    "closePopups": "팝업 광고 닫기",
+    "closePopupsFooter": "앱이 전면으로 전환될 때 표시되는 팝업 광고를 감지해 닫습니다.",
+    "splashAd": "시작 광고",
+    "popupAd": "팝업 광고",
+    "timingDetected": "광고 인식",
+    "timingTapped": "탭",
+    "timingGone": "광고 사라짐"
   },
   "lt": {
     "title": "Praleisti kiniškų programų reklamas",
@@ -728,7 +889,14 @@
     "adaptedApp": "Palaikoma programa",
     "fuzzyMatch": "Apytikslis atitikimas",
     "today": "Šiandien",
-    "yesterday": "Vakar"
+    "yesterday": "Vakar",
+    "closePopups": "Uždaryti iššokančias reklamas",
+    "closePopupsFooter": "Atpažįsta ir uždaro iššokančias reklamas, rodomas, kai programa perkeliama į priekinį planą.",
+    "splashAd": "Paleidimo reklama",
+    "popupAd": "Iššokanti reklama",
+    "timingDetected": "Reklamos atpažinimas",
+    "timingTapped": "Bakstelėjimas",
+    "timingGone": "Reklamos išnykimas"
   },
   "ml": {
     "title": "ചൈനീസ് ആപ്പ് പരസ്യങ്ങൾ സ്കിപ്പ് ചെയ്യൂ",
@@ -752,7 +920,14 @@
     "adaptedApp": "പിന്തുണയുള്ള ആപ്പ്",
     "fuzzyMatch": "ഏകദേശ പൊരുത്തം",
     "today": "ഇന്ന്",
-    "yesterday": "ഇന്നലെ"
+    "yesterday": "ഇന്നലെ",
+    "closePopups": "പോപ്പ്അപ്പ് പരസ്യങ്ങൾ അടയ്ക്കുക",
+    "closePopupsFooter": "ആപ്പ് മുന്നിലേക്ക് വരുമ്പോൾ കാണിക്കുന്ന പോപ്പ്അപ്പ് പരസ്യങ്ങൾ തിരിച്ചറിഞ്ഞ് അടയ്ക്കുന്നു.",
+    "splashAd": "സ്പ്ലാഷ് പരസ്യം",
+    "popupAd": "പോപ്പ്അപ്പ് പരസ്യം",
+    "timingDetected": "പരസ്യം തിരിച്ചറിയൽ",
+    "timingTapped": "ടാപ്പ്",
+    "timingGone": "പരസ്യം അപ്രത്യക്ഷമാകൽ"
   },
   "mr": {
     "title": "चिनी ॲप्सच्या जाहिराती वगळा",
@@ -776,7 +951,14 @@
     "adaptedApp": "समर्थित ॲप",
     "fuzzyMatch": "अंदाजे जुळणी",
     "today": "आज",
-    "yesterday": "काल"
+    "yesterday": "काल",
+    "closePopups": "पॉपअप जाहिराती बंद करा",
+    "closePopupsFooter": "ॲप समोर आल्यावर दिसणाऱ्या पॉपअप जाहिराती ओळखून बंद करते.",
+    "splashAd": "स्प्लॅश जाहिरात",
+    "popupAd": "पॉपअप जाहिरात",
+    "timingDetected": "जाहिरात ओळखणे",
+    "timingTapped": "टॅप",
+    "timingGone": "जाहिरात नाहीशी होणे"
   },
   "ms": {
     "title": "Langkau Iklan App China",
@@ -800,7 +982,14 @@
     "adaptedApp": "App Disokong",
     "fuzzyMatch": "Padanan Anggaran",
     "today": "Hari Ini",
-    "yesterday": "Semalam"
+    "yesterday": "Semalam",
+    "closePopups": "Tutup Iklan Pop Timbul",
+    "closePopupsFooter": "Memadankan dan menutup iklan pop timbul yang dipaparkan apabila app beralih ke latar depan.",
+    "splashAd": "Iklan Pembuka",
+    "popupAd": "Iklan Pop Timbul",
+    "timingDetected": "Pengecaman iklan",
+    "timingTapped": "Ketikan",
+    "timingGone": "Iklan hilang"
   },
   "nb": {
     "title": "Hopp over reklame i kinesiske apper",
@@ -824,7 +1013,14 @@
     "adaptedApp": "Støttet app",
     "fuzzyMatch": "Omtrentlig treff",
     "today": "I dag",
-    "yesterday": "I går"
+    "yesterday": "I går",
+    "closePopups": "Lukk popup-reklamer",
+    "closePopupsFooter": "Gjenkjenner og lukker popup-reklamer som vises når en app kommer i forgrunnen.",
+    "splashAd": "Oppstartsreklame",
+    "popupAd": "Popup-reklame",
+    "timingDetected": "Gjenkjenning av reklame",
+    "timingTapped": "Trykk",
+    "timingGone": "Reklamen forsvinner"
   },
   "nl": {
     "title": "Advertenties in Chinese apps overslaan",
@@ -848,7 +1044,14 @@
     "adaptedApp": "Ondersteunde app",
     "fuzzyMatch": "Benaderende overeenkomst",
     "today": "Vandaag",
-    "yesterday": "Gisteren"
+    "yesterday": "Gisteren",
+    "closePopups": "Pop-upadvertenties sluiten",
+    "closePopupsFooter": "Herkent en sluit pop-upadvertenties die verschijnen wanneer een app naar de voorgrond komt.",
+    "splashAd": "Opstartadvertentie",
+    "popupAd": "Pop-upadvertentie",
+    "timingDetected": "Advertentie herkennen",
+    "timingTapped": "Tikken",
+    "timingGone": "Advertentie verdwijnt"
   },
   "or": {
     "title": "ଚାଇନିଜ୍ ଆପ୍ ବିଜ୍ଞାପନ ସ୍କିପ୍ କରନ୍ତୁ",
@@ -872,7 +1075,14 @@
     "adaptedApp": "ସମର୍ଥିତ ଆପ୍",
     "fuzzyMatch": "ଆନୁମାନିକ ମେଳ",
     "today": "ଆଜି",
-    "yesterday": "ଗତକାଲି"
+    "yesterday": "ଗତକାଲି",
+    "closePopups": "ପପ୍‌ଅପ୍ ବିଜ୍ଞାପନ ବନ୍ଦ କରନ୍ତୁ",
+    "closePopupsFooter": "ଆପ୍ ସାମ୍ନାକୁ ଆସିଲେ ଦେଖାଯାଉଥିବା ପପ୍‌ଅପ୍ ବିଜ୍ଞାପନ ଚିହ୍ନଟ କରି ବନ୍ଦ କରେ।",
+    "splashAd": "ସ୍ପ୍ଲାସ୍ ବିଜ୍ଞାପନ",
+    "popupAd": "ପପ୍‌ଅପ୍ ବିଜ୍ଞାପନ",
+    "timingDetected": "ବିଜ୍ଞାପନ ଚିହ୍ନଟ",
+    "timingTapped": "ଟାପ୍",
+    "timingGone": "ବିଜ୍ଞାପନ ଅଦୃଶ୍ୟ ହେବା"
   },
   "pa": {
     "title": "ਚੀਨੀ ਐਪਾਂ ਦੇ ਇਸ਼ਤਿਹਾਰ ਛੱਡੋ",
@@ -896,7 +1106,14 @@
     "adaptedApp": "ਸਮਰਥਿਤ ਐਪ",
     "fuzzyMatch": "ਅੰਦਾਜ਼ਨ ਮੇਲ",
     "today": "ਅੱਜ",
-    "yesterday": "ਕੱਲ੍ਹ"
+    "yesterday": "ਕੱਲ੍ਹ",
+    "closePopups": "ਪੌਪਅੱਪ ਇਸ਼ਤਿਹਾਰ ਬੰਦ ਕਰੋ",
+    "closePopupsFooter": "ਐਪ ਦੇ ਸਾਹਮਣੇ ਆਉਣ 'ਤੇ ਦਿਖਾਏ ਜਾਂਦੇ ਪੌਪਅੱਪ ਇਸ਼ਤਿਹਾਰਾਂ ਨੂੰ ਪਛਾਣ ਕੇ ਬੰਦ ਕਰਦਾ ਹੈ।",
+    "splashAd": "ਸਪਲੈਸ਼ ਇਸ਼ਤਿਹਾਰ",
+    "popupAd": "ਪੌਪਅੱਪ ਇਸ਼ਤਿਹਾਰ",
+    "timingDetected": "ਇਸ਼ਤਿਹਾਰ ਦੀ ਪਛਾਣ",
+    "timingTapped": "ਟੈਪ",
+    "timingGone": "ਇਸ਼ਤਿਹਾਰ ਗਾਇਬ ਹੋਣਾ"
   },
   "pl": {
     "title": "Pomijanie reklam w chińskich aplikacjach",
@@ -920,7 +1137,14 @@
     "adaptedApp": "Obsługiwana aplikacja",
     "fuzzyMatch": "Przybliżone dopasowanie",
     "today": "Dzisiaj",
-    "yesterday": "Wczoraj"
+    "yesterday": "Wczoraj",
+    "closePopups": "Zamykanie wyskakujących reklam",
+    "closePopupsFooter": "Rozpoznaje i zamyka wyskakujące reklamy wyświetlane, gdy aplikacja przechodzi na pierwszy plan.",
+    "splashAd": "Reklama startowa",
+    "popupAd": "Wyskakująca reklama",
+    "timingDetected": "Rozpoznanie reklamy",
+    "timingTapped": "Stuknięcie",
+    "timingGone": "Zniknięcie reklamy"
   },
   "pt-BR": {
     "title": "Pular Anúncios de Apps Chineses",
@@ -944,7 +1168,14 @@
     "adaptedApp": "App Compatível",
     "fuzzyMatch": "Correspondência Aproximada",
     "today": "Hoje",
-    "yesterday": "Ontem"
+    "yesterday": "Ontem",
+    "closePopups": "Fechar Anúncios Pop-up",
+    "closePopupsFooter": "Identifica e fecha os anúncios pop-up exibidos quando um app passa para o primeiro plano.",
+    "splashAd": "Anúncio de Abertura",
+    "popupAd": "Anúncio Pop-up",
+    "timingDetected": "Reconhecimento do anúncio",
+    "timingTapped": "Toque",
+    "timingGone": "Desaparecimento do anúncio"
   },
   "pt-PT": {
     "title": "Saltar anúncios de aplicações chinesas",
@@ -968,7 +1199,14 @@
     "adaptedApp": "Aplicação compatível",
     "fuzzyMatch": "Correspondência aproximada",
     "today": "Hoje",
-    "yesterday": "Ontem"
+    "yesterday": "Ontem",
+    "closePopups": "Fechar anúncios pop-up",
+    "closePopupsFooter": "Identifica e fecha os anúncios pop-up apresentados quando uma aplicação passa para primeiro plano.",
+    "splashAd": "Anúncio de abertura",
+    "popupAd": "Anúncio pop-up",
+    "timingDetected": "Reconhecimento do anúncio",
+    "timingTapped": "Toque",
+    "timingGone": "Desaparecimento do anúncio"
   },
   "ro": {
     "title": "Omite reclamele aplicațiilor chinezești",
@@ -992,7 +1230,14 @@
     "adaptedApp": "Aplicație compatibilă",
     "fuzzyMatch": "Potrivire aproximativă",
     "today": "Astăzi",
-    "yesterday": "Ieri"
+    "yesterday": "Ieri",
+    "closePopups": "Închidere reclame pop-up",
+    "closePopupsFooter": "Recunoaște și închide reclamele pop-up afișate când o aplicație trece în prim-plan.",
+    "splashAd": "Reclamă la pornire",
+    "popupAd": "Reclamă pop-up",
+    "timingDetected": "Recunoașterea reclamei",
+    "timingTapped": "Atingere",
+    "timingGone": "Dispariția reclamei"
   },
   "ru": {
     "title": "Пропуск рекламы в китайских приложениях",
@@ -1016,7 +1261,14 @@
     "adaptedApp": "Поддерживаемое приложение",
     "fuzzyMatch": "Приблизительное совпадение",
     "today": "Сегодня",
-    "yesterday": "Вчера"
+    "yesterday": "Вчера",
+    "closePopups": "Закрытие всплывающей рекламы",
+    "closePopupsFooter": "Распознаёт и закрывает всплывающую рекламу, которая появляется, когда приложение выходит на передний план.",
+    "splashAd": "Реклама при запуске",
+    "popupAd": "Всплывающая реклама",
+    "timingDetected": "Распознавание рекламы",
+    "timingTapped": "Касание",
+    "timingGone": "Исчезновение рекламы"
   },
   "sk": {
     "title": "Preskočiť reklamy v čínskych apkách",
@@ -1040,7 +1292,14 @@
     "adaptedApp": "Podporovaná apka",
     "fuzzyMatch": "Približná zhoda",
     "today": "Dnes",
-    "yesterday": "Včera"
+    "yesterday": "Včera",
+    "closePopups": "Zatváranie vyskakovacích reklám",
+    "closePopupsFooter": "Rozpozná a zatvorí vyskakovacie reklamy zobrazené, keď sa apka dostane do popredia.",
+    "splashAd": "Úvodná reklama",
+    "popupAd": "Vyskakovacia reklama",
+    "timingDetected": "Rozpoznanie reklamy",
+    "timingTapped": "Klepnutie",
+    "timingGone": "Zmiznutie reklamy"
   },
   "sl": {
     "title": "Preskoči oglase v kitajskih aplikacijah",
@@ -1064,7 +1323,14 @@
     "adaptedApp": "Podprta aplikacija",
     "fuzzyMatch": "Približno ujemanje",
     "today": "Danes",
-    "yesterday": "Včeraj"
+    "yesterday": "Včeraj",
+    "closePopups": "Zapiranje pojavnih oglasov",
+    "closePopupsFooter": "Prepozna in zapre pojavne oglase, prikazane, ko aplikacija preide v ospredje.",
+    "splashAd": "Začetni oglas",
+    "popupAd": "Pojavni oglas",
+    "timingDetected": "Prepoznavanje oglasa",
+    "timingTapped": "Dotik",
+    "timingGone": "Izginotje oglasa"
   },
   "sv": {
     "title": "Hoppa över reklam i kinesiska appar",
@@ -1088,7 +1354,14 @@
     "adaptedApp": "App som stöds",
     "fuzzyMatch": "Ungefärlig matchning",
     "today": "I dag",
-    "yesterday": "I går"
+    "yesterday": "I går",
+    "closePopups": "Stäng popupreklam",
+    "closePopupsFooter": "Känner igen och stänger popupreklam som visas när en app kommer i förgrunden.",
+    "splashAd": "Startreklam",
+    "popupAd": "Popupreklam",
+    "timingDetected": "Igenkänning av reklam",
+    "timingTapped": "Tryck",
+    "timingGone": "Reklamen försvinner"
   },
   "ta": {
     "title": "சீன ஆப் விளம்பரங்களைத் தவிர்",
@@ -1112,7 +1385,14 @@
     "adaptedApp": "ஆதரிக்கப்படும் ஆப்",
     "fuzzyMatch": "தோராயப் பொருத்தம்",
     "today": "இன்று",
-    "yesterday": "நேற்று"
+    "yesterday": "நேற்று",
+    "closePopups": "பாப்அப் விளம்பரங்களை மூடு",
+    "closePopupsFooter": "ஆப்ஸ் முன்புறத்துக்கு வரும்போது காட்டப்படும் பாப்அப் விளம்பரங்களைக் கண்டறிந்து மூடுகிறது.",
+    "splashAd": "தொடக்க விளம்பரம்",
+    "popupAd": "பாப்அப் விளம்பரம்",
+    "timingDetected": "விளம்பரத்தைக் கண்டறிதல்",
+    "timingTapped": "தட்டுதல்",
+    "timingGone": "விளம்பரம் மறைதல்"
   },
   "te": {
     "title": "చైనీస్ యాప్ యాడ్‌లను స్కిప్ చేయండి",
@@ -1136,7 +1416,14 @@
     "adaptedApp": "సపోర్ట్ ఉన్న యాప్",
     "fuzzyMatch": "సుమారు సరిపోలిక",
     "today": "ఈరోజు",
-    "yesterday": "నిన్న"
+    "yesterday": "నిన్న",
+    "closePopups": "పాప్అప్ యాడ్‌లను మూసివేయండి",
+    "closePopupsFooter": "యాప్ ముందుకు వచ్చినప్పుడు కనిపించే పాప్అప్ యాడ్‌లను గుర్తించి మూసివేస్తుంది.",
+    "splashAd": "స్ప్లాష్ యాడ్",
+    "popupAd": "పాప్అప్ యాడ్",
+    "timingDetected": "యాడ్ గుర్తింపు",
+    "timingTapped": "ట్యాప్",
+    "timingGone": "యాడ్ కనిపించకుండా పోవడం"
   },
   "th": {
     "title": "ข้ามโฆษณาแอปจีน",
@@ -1160,7 +1447,14 @@
     "adaptedApp": "แอปที่รองรับ",
     "fuzzyMatch": "การจับคู่แบบคร่าวๆ",
     "today": "วันนี้",
-    "yesterday": "เมื่อวาน"
+    "yesterday": "เมื่อวาน",
+    "closePopups": "ปิดโฆษณาป๊อปอัพ",
+    "closePopupsFooter": "ตรวจหาและปิดโฆษณาป๊อปอัพที่แสดงเมื่อแอปกลับมาอยู่เบื้องหน้า",
+    "splashAd": "โฆษณาตอนเปิดแอป",
+    "popupAd": "โฆษณาป๊อปอัพ",
+    "timingDetected": "ตรวจพบโฆษณา",
+    "timingTapped": "แตะ",
+    "timingGone": "โฆษณาหายไป"
   },
   "tr": {
     "title": "Çin Uygulamalarında Reklamları Atla",
@@ -1184,7 +1478,14 @@
     "adaptedApp": "Desteklenen Uygulama",
     "fuzzyMatch": "Yaklaşık Eşleşme",
     "today": "Bugün",
-    "yesterday": "Dün"
+    "yesterday": "Dün",
+    "closePopups": "Açılır Reklamları Kapat",
+    "closePopupsFooter": "Bir uygulama ön plana geldiğinde gösterilen açılır reklamları tanır ve kapatır.",
+    "splashAd": "Açılış Reklamı",
+    "popupAd": "Açılır Reklam",
+    "timingDetected": "Reklamı tanıma",
+    "timingTapped": "Dokunma",
+    "timingGone": "Reklamın kaybolması"
   },
   "uk": {
     "title": "Пропуск реклами в китайських програмах",
@@ -1208,7 +1509,14 @@
     "adaptedApp": "Підтримувана програма",
     "fuzzyMatch": "Приблизний збіг",
     "today": "Сьогодні",
-    "yesterday": "Учора"
+    "yesterday": "Учора",
+    "closePopups": "Закриття спливної реклами",
+    "closePopupsFooter": "Розпізнає й закриває спливну рекламу, що з’являється, коли програма переходить на передній план.",
+    "splashAd": "Реклама під час запуску",
+    "popupAd": "Спливна реклама",
+    "timingDetected": "Розпізнавання реклами",
+    "timingTapped": "Торкання",
+    "timingGone": "Зникнення реклами"
   },
   "ur": {
     "title": "چینی ایپس کے اشتہارات اسکپ کریں",
@@ -1232,7 +1540,14 @@
     "adaptedApp": "تعاون یافتہ ایپ",
     "fuzzyMatch": "تخمینی مماثلت",
     "today": "آج",
-    "yesterday": "کل"
+    "yesterday": "کل",
+    "closePopups": "پاپ اپ اشتہارات بند کریں",
+    "closePopupsFooter": "ایپ کے سامنے آنے پر دکھائے جانے والے پاپ اپ اشتہارات کو پہچان کر بند کرتا ہے۔",
+    "splashAd": "اسپلیش اشتہار",
+    "popupAd": "پاپ اپ اشتہار",
+    "timingDetected": "اشتہار کی شناخت",
+    "timingTapped": "تھپتھپانا",
+    "timingGone": "اشتہار کا غائب ہونا"
   },
   "vi": {
     "title": "Bỏ qua quảng cáo ứng dụng Trung Quốc",
@@ -1256,6 +1571,13 @@
     "adaptedApp": "Ứng dụng được hỗ trợ",
     "fuzzyMatch": "Khớp gần đúng",
     "today": "Hôm nay",
-    "yesterday": "Hôm qua"
+    "yesterday": "Hôm qua",
+    "closePopups": "Đóng quảng cáo bật lên",
+    "closePopupsFooter": "Nhận diện và đóng các quảng cáo bật lên xuất hiện khi ứng dụng chuyển lên nền trước.",
+    "splashAd": "Quảng cáo khởi động",
+    "popupAd": "Quảng cáo bật lên",
+    "timingDetected": "Nhận diện quảng cáo",
+    "timingTapped": "Chạm",
+    "timingGone": "Quảng cáo biến mất"
   }
 }

@@ -36,7 +36,7 @@ const captureWarningApps = new Set(["com.unionpay.chsp", "com.uniqlo.cn"]);
 
 const defaultAdWindowMs = 5_000;
 const repeatDistance = 40;
-const learnedLimit = 4;
+const learnedLimit = 6;
 const learnedMargin = 20;
 
 const skipText = /跳过/;
@@ -83,7 +83,6 @@ interface Round {
   readonly launched: number;
   readonly started: number;
   readonly adWindowMs: number;
-  readonly screenSize: ScreenSize;
   readonly fuzzy: boolean;
   readonly selectors: Rule[];
   readonly learned: SkipControl[];
@@ -115,18 +114,62 @@ const distance = ([ax, ay]: Point, [bx, by]: Point) =>
 const covers = ([x, y, width, height]: Rect, [px, py]: Point) =>
   px >= x && px <= x + width && py >= y && py <= y + height;
 
-const around = (
-  [x, y, width, height]: Rect,
-  { width: screenWidth, height: screenHeight }: ScreenSize,
+const overlaps = (
+  [ax, ay, aWidth, aHeight]: Rect,
+  [bx, by, bWidth, bHeight]: Rect,
+) =>
+  ax < bx + bWidth &&
+  bx < ax + aWidth &&
+  ay < by + bHeight &&
+  by < ay + aHeight;
+
+const union = (
+  [ax, ay, aWidth, aHeight]: Rect,
+  [bx, by, bWidth, bHeight]: Rect,
 ): Rect => {
-  const left = Math.max(0, x - learnedMargin);
-  const top = Math.max(0, y - learnedMargin);
+  const left = Math.min(ax, bx);
+  const top = Math.min(ay, by);
   return [
     left,
     top,
-    Math.min(screenWidth, x + width + learnedMargin) - left,
-    Math.min(screenHeight, y + height + learnedMargin) - top,
+    Math.max(ax + aWidth, bx + bWidth) - left,
+    Math.max(ay + aHeight, by + bHeight) - top,
   ];
+};
+
+const screenOf = ({ width, height }: ScreenSize) =>
+  `${Math.round(width)}x${Math.round(height)}`;
+
+const regionsIn = (image: RasterImage, learned: readonly SkipControl[]) => {
+  const display = screenOf(image);
+  const [imageX, imageY, imageWidth, imageHeight] = image.frame;
+  const regions: Rect[] = [];
+  for (const control of learned) {
+    if (control.screen !== display) {
+      continue;
+    }
+    const [x, y, width, height] = control.frame;
+    const left = Math.max(imageX, x - learnedMargin);
+    const top = Math.max(imageY, y - learnedMargin);
+    let region: Rect = [
+      left,
+      top,
+      Math.min(imageX + imageWidth, x + width + learnedMargin) - left,
+      Math.min(imageY + imageHeight, y + height + learnedMargin) - top,
+    ];
+    if (region[2] <= 0 || region[3] <= 0) {
+      continue;
+    }
+    for (let index = regions.length - 1; index >= 0; index--) {
+      if (overlaps(regions[index], region)) {
+        region = union(regions[index], region);
+        regions.splice(index, 1);
+        index = regions.length;
+      }
+    }
+    regions.push(region);
+  }
+  return regions;
 };
 
 const adTimeLeft = (round: Round) =>
@@ -175,25 +218,32 @@ const controlAfterTap = async (
 
 const learn = async (
   round: Round,
+  display: string,
   frame: Rect,
   control: string | undefined,
   how: string,
 ) => {
-  const same = round.learned.find(
+  const index = round.learned.findIndex(
     (learned) =>
+      learned.screen === display &&
       distance(centerOf(learned.frame), centerOf(frame)) < repeatDistance,
   );
-  if (same === undefined) {
-    if (round.learned.length >= learnedLimit) {
-      return;
+  if (index === -1) {
+    const onScreen = round.learned.filter(
+      (learned) => learned.screen === display,
+    );
+    if (onScreen.length >= learnedLimit) {
+      round.learned.splice(round.learned.indexOf(onScreen[0]), 1);
     }
-    round.learned.push({ frame, class: control });
-    round.log(`learned ${how} at [${frame.map(Math.round)}]`);
-  } else if (control === undefined || same.class !== undefined) {
-    return;
+    round.learned.push({ screen: display, frame, class: control });
+    round.log(`learned ${how} at [${frame.map(Math.round)}] on ${display}`);
   } else {
-    same.class = control;
-    round.log(`${how} is the learned control`);
+    const [same] = round.learned.splice(index, 1);
+    round.learned.push(same);
+    if (control !== undefined && same.class === undefined) {
+      same.class = control;
+      round.log(`${how} is the learned control`);
+    }
   }
   await writeControls(round.app, round.learned);
 };
@@ -257,7 +307,14 @@ const skipByAccessibility = async (round: Round) => {
       }
       const gone = Date.now();
       round.skipped();
-      await learn(round, found.frame, found.class ?? found.role, control);
+      const { screen: display } = await device.info({ signal: round.signal });
+      await learn(
+        round,
+        screenOf(display),
+        found.frame,
+        found.class ?? found.role,
+        control,
+      );
       await appendRecord({
         time: tapping,
         app: round.app,
@@ -279,11 +336,11 @@ const skipByAccessibility = async (round: Round) => {
 
 const findSkipText = async (
   image: RasterImage,
-  regions: readonly Rect[],
+  learned: readonly SkipControl[],
   signal: AbortSignal,
 ): Promise<SkipText | null> => {
   const found = await Promise.all(
-    regions.map(async (region) => {
+    regionsIn(image, learned).map(async (region) => {
       const lines = await image.recognizeText({
         region,
         languages: skipTextLanguages,
@@ -312,7 +369,7 @@ const findSkipText = async (
 
 const textAfterTap = async (
   stream: ScreenStream,
-  regions: readonly Rect[],
+  learned: readonly SkipControl[],
   point: Point,
   signal: AbortSignal,
 ) => {
@@ -320,7 +377,7 @@ const textAfterTap = async (
   let shown: SkipText | null = null;
   try {
     for await (const image of stream.frames.values({ signal: watching })) {
-      shown = await findSkipText(image, regions, watching);
+      shown = await findSkipText(image, learned, watching);
       if (shown === null || !covers(shown.frame, point)) {
         return shown;
       }
@@ -334,9 +391,6 @@ const textAfterTap = async (
 };
 
 const skipOnScreen = async (round: Round) => {
-  const regions = round.learned.map((learned) =>
-    around(learned.frame, round.screenSize),
-  );
   const window = AbortSignal.any([
     round.skipping,
     AbortSignal.timeout(Math.max(adTimeLeft(round), 0)),
@@ -351,10 +405,10 @@ const skipOnScreen = async (round: Round) => {
     throw error;
   }
   const latest = async (signal: AbortSignal) =>
-    findSkipText(await stream.frames.get({ signal }), regions, signal);
+    findSkipText(await stream.frames.get({ signal }), round.learned, signal);
   try {
     for await (const image of stream.frames.values({ signal: window })) {
-      const shown = await findSkipText(image, regions, window);
+      const shown = await findSkipText(image, round.learned, window);
       if (shown === null) {
         continue;
       }
@@ -365,14 +419,14 @@ const skipOnScreen = async (round: Round) => {
       round.log(
         `screen shows ${how} at [${shown.center.map(Math.round)}], frame from ${Math.round(age)}ms ago`,
       );
-      let frame = shown.frame;
+      let { frame, image: seen } = shown;
       if (age > freshFrameMs) {
         const still = await latest(window);
         if (still === null) {
           round.log(`${how} is gone`);
           continue;
         }
-        frame = still.frame;
+        ({ frame, image: seen } = still);
       }
       const point = centerOf(frame);
       const claim = await claimTap(round, point);
@@ -385,11 +439,16 @@ const skipOnScreen = async (round: Round) => {
         await input.tap(point, { signal: window });
         const tapMs = Date.now() - tapping;
         round.log(`tapped [${point.map(Math.round)}] for ${how} in ${tapMs}ms`);
-        const still = await textAfterTap(stream, regions, point, round.signal);
+        const still = await textAfterTap(
+          stream,
+          round.learned,
+          point,
+          round.signal,
+        );
         if (still === null) {
           const gone = Date.now();
           round.skipped();
-          await learn(round, frame, undefined, how);
+          await learn(round, screenOf(seen), frame, undefined, how);
           await appendRecord({
             time: tapping,
             app: round.app,
@@ -488,7 +547,9 @@ const closePopups = async (
         continue;
       }
     } else {
-      const { width: screenWidth, height: screenHeight } = round.screenSize;
+      const {
+        screen: { width: screenWidth, height: screenHeight },
+      } = await device.info({ signal: round.signal });
       const target: Point =
         swipe === "left"
           ? [Math.max(0, x - width), point[1]]
@@ -559,7 +620,6 @@ const runRound = async (
   pid: number,
   launched: number,
   settings: { fuzzySkip: boolean; closePopups: boolean },
-  screenSize: ScreenSize,
   shown: Promise<number>,
   signal: AbortSignal,
 ) => {
@@ -571,7 +631,6 @@ const runRound = async (
     launched,
     started,
     adWindowMs: adWindows[app] ?? defaultAdWindowMs,
-    screenSize,
     fuzzy,
     selectors: [...(fuzzy ? sdkRules : rules[app].flat()), countdownRule].map(
       (rule) => ({ ...rule, app, not: rewarded }),
@@ -633,7 +692,6 @@ const runRound = async (
 
 export default defineExtension({
   async run({ signal }) {
-    const { screen: screenSize } = await device.info({ signal });
     const rounds = new Map<
       string,
       {
@@ -687,7 +745,6 @@ export default defineExtension({
         event.pid,
         event.time,
         settings,
-        screenSize,
         onScreen,
         AbortSignal.any([signal, controller.signal]),
       ).catch((error: Error) => {

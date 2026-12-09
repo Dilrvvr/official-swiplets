@@ -38,6 +38,7 @@ export const controls = sqliteTable(
   {
     app: text().notNull(),
     position: integer().notNull(),
+    screen: text().notNull(),
     x: real().notNull(),
     y: real().notNull(),
     width: real().notNull(),
@@ -84,6 +85,13 @@ const create = [
   sql`INSERT OR IGNORE INTO settings (id) VALUES (1)`,
 ];
 
+const migrations = [
+  [
+    sql`DELETE FROM controls`,
+    sql`ALTER TABLE controls ADD COLUMN screen TEXT NOT NULL DEFAULT ''`,
+  ],
+];
+
 const open = () => {
   const db = drizzle(
     openDatabaseSync("skip-chinese-ads.db", { enableChangeListener: true }),
@@ -92,6 +100,22 @@ const open = () => {
   for (const statement of create) {
     db.run(statement);
   }
+  db.transaction(
+    (transaction) => {
+      // A raw get() leaves its statement unfinished, which pins the connection
+      // to the snapshot it read.
+      const versions = transaction.all<{ version: number }>(
+        sql`SELECT user_version AS version FROM pragma_user_version`,
+      );
+      for (const migration of migrations.slice(versions[0]?.version)) {
+        for (const statement of migration) {
+          transaction.run(statement);
+        }
+      }
+      transaction.run(sql.raw(`PRAGMA user_version = ${migrations.length}`));
+    },
+    { behavior: "immediate" },
+  );
   return db;
 };
 
@@ -109,6 +133,7 @@ export interface Settings {
 }
 
 export interface SkipControl {
+  screen: string;
   frame: Rect;
   class?: string;
 }
@@ -169,6 +194,7 @@ export const readControls = async (app: string): Promise<SkipControl[]> =>
     .orderBy(asc(controls.position))
     .all()
     .map((control) => ({
+      screen: control.screen,
       frame: [control.x, control.y, control.width, control.height] as Rect,
       class: control.class ?? undefined,
     }));
@@ -181,9 +207,13 @@ export const writeControls = async (app: string, learned: SkipControl[]) => {
         .insert(controls)
         .values(
           learned.map(
-            ({ frame: [x, y, width, height], class: name }, position) => ({
+            (
+              { screen, frame: [x, y, width, height], class: name },
+              position,
+            ) => ({
               app,
               position,
+              screen,
               x,
               y,
               width,
