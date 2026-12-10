@@ -846,8 +846,9 @@ function Monitor() {
     setSelected(pid);
   };
 
-  const perRow = width >= 1000 ? 4 : 2;
-  const compact = (width - 16 * (perRow + 1)) / perRow < 240;
+  const panelWidth = (perRow: number) => (width - 16 * (perRow + 1)) / perRow;
+  const perRow = panelWidth(4) >= 200 ? 4 : 2;
+  const compact = panelWidth(perRow) < 240;
   const surface = PlatformColor("secondarySystemBackground");
   const tableColumns = useMemo<DataGridColumn<Row>[]>(() => {
     const font: DataGridFont | undefined = wide
