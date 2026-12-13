@@ -64,13 +64,14 @@
     "skip-chinese-ads",
     "switch-app-store-account",
     "simulate-location",
-    "activity-monitor"
+    "activity-monitor",
+    "deny-paste"
   ],
   "scripts": {
     "build": "bun run --filter '*' build",
     "check": "bun run --filter '*' check"
   },
   "devDependencies": {
-    "@swipt/cli": "0.1.0-nightly.122"
+    "@swipt/cli": "0.1.0-nightly.137"
   }
 }

@@ -67,6 +67,7 @@
         "minimumVersion": 17
       }
     },
+    "minimumAPILevel": 4,
     "app": "./src/App.tsx",
     "extension": "./src/extension.ts"
   },
@@ -76,8 +77,9 @@
   },
   "devDependencies": {
     "@expo/ui": "~58.0.26",
-    "@swipt/api": "0.1.0-nightly.122",
-    "@swipt/cli": "0.1.0-nightly.122",
+    "@swipt/api": "0.1.0-nightly.137",
+    "@swipt/builder": "0.1.0-nightly.137",
+    "@swipt/cli": "0.1.0-nightly.137",
     "@types/react": "~19.3.0",
     "expo-sqlite": "~58.0.15",
     "react": "19.3.0",
