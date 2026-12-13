@@ -1,0 +1,97 @@
+{
+  "name": "deny-paste",
+  "version": "0.1.0",
+  "private": true,
+  "swiplet": {
+    "id": "deny-paste",
+    "name": "Deny Paste",
+    "localizedNames": {
+      "ar": "رفض اللصق",
+      "bg": "Отказване на поставяне",
+      "bn": "পেস্ট প্রত্যাখ্যান করুন",
+      "ca": "Denega l’enganxament",
+      "cs": "Odmítání vkládání",
+      "da": "Afvis indsættelse",
+      "de": "Einsetzen ablehnen",
+      "el": "Απόρριψη επικόλλησης",
+      "es": "Denegar pegado",
+      "es-419": "Denegar pegado",
+      "fi": "Hylkää sijoittaminen",
+      "fr": "Refuser le collage",
+      "fr-CA": "Refuser le collage",
+      "gu": "પેસ્ટ નકારો",
+      "he": "דחיית הדבקה",
+      "hi": "पेस्ट अस्वीकार करें",
+      "hr": "Odbij lijepljenje",
+      "hu": "Beillesztés elutasítása",
+      "id": "Tolak Tempel",
+      "it": "Rifiuta incolla",
+      "ja": "ペーストを拒否",
+      "kk": "Қоюдан бас тарту",
+      "kn": "ಪೇಸ್ಟ್ ನಿರಾಕರಿಸಿ",
+      "ko": "붙여넣기 거부",
+      "lt": "Atmesti įklijavimą",
+      "ml": "പേസ്റ്റ് നിരസിക്കൂ",
+      "mr": "पेस्ट नाकारा",
+      "ms": "Tolak Tampal",
+      "nb": "Avslå innliming",
+      "nl": "Plakken weigeren",
+      "or": "ପେଷ୍ଟ ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତୁ",
+      "pa": "ਪੇਸਟ ਅਸਵੀਕਾਰ ਕਰੋ",
+      "pl": "Odrzucanie wklejania",
+      "pt-BR": "Negar Colagem",
+      "pt-PT": "Recusar colagem",
+      "ro": "Refuză lipirea",
+      "ru": "Запрет вставки",
+      "sk": "Odmietnuť vkladanie",
+      "sl": "Zavrni lepljenje",
+      "sv": "Neka inklistring",
+      "ta": "ஒட்டுவதை மறு",
+      "te": "పేస్ట్‌ను తిరస్కరించండి",
+      "th": "ปฏิเสธการวาง",
+      "tr": "Yapıştırmayı Reddet",
+      "uk": "Заборона вставлення",
+      "ur": "پیسٹ مسترد کریں",
+      "vi": "Từ chối dán",
+      "zh-Hans": "拒绝粘贴",
+      "zh-Hant": "拒絕貼上",
+      "zh-Hant-HK": "拒絕貼上"
+    },
+    "icon": {
+      "color": "#142920",
+      "ios": "doc.on.clipboard.fill",
+      "symbolColor": "#81E2AE"
+    },
+    "platforms": {
+      "ios": [
+        {
+          "minimumVersion": 17
+        },
+        {
+          "jailbroken": true,
+          "minimumVersion": "16.4"
+        }
+      ]
+    },
+    "minimumAPILevel": 6,
+    "app": "./src/App.tsx",
+    "extension": "./src/extension.ts"
+  },
+  "scripts": {
+    "build": "swipt project build",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@expo/ui": "~58.0.26",
+    "@swipt/api": "0.1.0-nightly.137",
+    "@swipt/builder": "0.1.0-nightly.137",
+    "@swipt/cli": "0.1.0-nightly.137",
+    "@types/react": "~19.3.0",
+    "expo-sqlite": "~58.0.15",
+    "react": "19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4"
+  }
+}

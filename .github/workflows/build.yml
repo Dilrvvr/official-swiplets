@@ -68,9 +68,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Build
-        run: |-
-          bun run build
-          node_modules/.bin/swipt project source
+        run: bash .github/build.sh
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
@@ -154,9 +152,7 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
       - name: Build
-        run: |-
-          bun run build
-          node_modules/.bin/swipt project source
+        run: bash .github/build.sh
       - name: Release
         run: |-
           source .github/github.sh
