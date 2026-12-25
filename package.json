@@ -65,13 +65,14 @@
     "switch-app-store-account",
     "simulate-location",
     "activity-monitor",
-    "deny-paste"
+    "deny-paste",
+    "clipboard-history"
   ],
   "scripts": {
     "build": "bun run --filter '*' build",
     "check": "bun run --filter '*' check"
   },
   "devDependencies": {
-    "@swipt/cli": "0.1.0-nightly.137"
+    "@swipt/cli": "0.1.0-nightly.143"
   }
 }

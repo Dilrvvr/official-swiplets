@@ -212,13 +212,6 @@ const steps = (record: RecordRow): [string, number][] => {
   });
 };
 
-const clock = (time: number) =>
-  new Date(time).toLocaleTimeString(undefined, {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
-
 const dayOf = (time: number) => {
   const date = new Date(time);
   return [date.getFullYear(), date.getMonth(), date.getDate()].join("-");
@@ -302,9 +295,10 @@ function AppRecords({ name, records }: { name: string; records: RecordRow[] }) {
                           : strings.splashAd}
                       </Text>
                       <Text modifiers={caption}>
-                        {record.kind === "close"
-                          ? clock(record.time)
-                          : `${clock(record.time)} · ${record.quick ? strings.quickSkip : strings.firstSkip}`}
+                        {/* Intl ignores the 24-Hour Time setting, which a native date follows. */}
+                        <Text date={new Date(record.time)} dateStyle="time" />
+                        {record.kind === "skip" &&
+                          ` · ${record.quick ? strings.quickSkip : strings.firstSkip}`}
                       </Text>
                     </VStack>
                     <Spacer />

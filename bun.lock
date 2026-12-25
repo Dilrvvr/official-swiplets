@@ -5,7 +5,7 @@
     "": {
       "name": "swiplets-official",
       "devDependencies": {
-        "@swipt/cli": "0.1.0-nightly.137",
+        "@swipt/cli": "0.1.0-nightly.143",
       },
     },
     "activity-monitor": {
@@ -13,9 +13,27 @@
       "version": "0.1.0",
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.137",
-        "@swipt/builder": "0.1.0-nightly.137",
-        "@swipt/cli": "0.1.0-nightly.137",
+        "@swipt/api": "0.1.0-nightly.143",
+        "@swipt/builder": "0.1.0-nightly.143",
+        "@swipt/cli": "0.1.0-nightly.143",
+        "@types/react": "~19.3.0",
+        "expo-sqlite": "~58.0.15",
+        "react": "19.3.0",
+        "react-native": "0.88.1",
+        "typescript": "^7.0.2",
+      },
+    },
+    "clipboard-history": {
+      "name": "clipboard-history",
+      "version": "0.1.0",
+      "dependencies": {
+        "drizzle-orm": "^0.45.4",
+      },
+      "devDependencies": {
+        "@expo/ui": "~58.0.26",
+        "@swipt/api": "0.1.0-nightly.143",
+        "@swipt/builder": "0.1.0-nightly.143",
+        "@swipt/cli": "0.1.0-nightly.143",
         "@types/react": "~19.3.0",
         "expo-sqlite": "~58.0.15",
         "react": "19.3.0",
@@ -31,9 +49,9 @@
       },
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.137",
-        "@swipt/builder": "0.1.0-nightly.137",
-        "@swipt/cli": "0.1.0-nightly.137",
+        "@swipt/api": "0.1.0-nightly.143",
+        "@swipt/builder": "0.1.0-nightly.143",
+        "@swipt/cli": "0.1.0-nightly.143",
         "@types/react": "~19.3.0",
         "expo-sqlite": "~58.0.15",
         "react": "19.3.0",
@@ -45,9 +63,9 @@
       "version": "0.2.0",
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.137",
-        "@swipt/builder": "0.1.0-nightly.137",
-        "@swipt/cli": "0.1.0-nightly.137",
+        "@swipt/api": "0.1.0-nightly.143",
+        "@swipt/builder": "0.1.0-nightly.143",
+        "@swipt/cli": "0.1.0-nightly.143",
         "@types/react": "~19.3.0",
         "expo-maps": "~58.0.11",
         "react": "19.3.0",
@@ -62,9 +80,9 @@
       },
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.137",
-        "@swipt/builder": "0.1.0-nightly.137",
-        "@swipt/cli": "0.1.0-nightly.137",
+        "@swipt/api": "0.1.0-nightly.143",
+        "@swipt/builder": "0.1.0-nightly.143",
+        "@swipt/cli": "0.1.0-nightly.143",
         "@types/react": "~19.3.0",
         "expo-sqlite": "~58.0.15",
         "react": "19.3.0",
@@ -76,9 +94,9 @@
       "version": "0.2.0",
       "devDependencies": {
         "@expo/ui": "~58.0.26",
-        "@swipt/api": "0.1.0-nightly.137",
-        "@swipt/builder": "0.1.0-nightly.137",
-        "@swipt/cli": "0.1.0-nightly.137",
+        "@swipt/api": "0.1.0-nightly.143",
+        "@swipt/builder": "0.1.0-nightly.143",
+        "@swipt/cli": "0.1.0-nightly.143",
         "@types/react": "~19.3.0",
         "react": "19.3.0",
         "typescript": "^7.0.2",
@@ -406,25 +424,25 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@swipt/api": ["@swipt/api@0.1.0-nightly.137", "", { "dependencies": { "@standard-schema/spec": "^1.1.0" }, "peerDependencies": { "@expo/ui": "~58.0.26", "@types/react": "~19.3.0", "expo": "~58.0.22", "expo-localization": "~58.0.5", "expo-maps": "~58.0.11", "expo-sqlite": "~58.0.15", "react": "19.3.0", "react-native": "0.88.1", "react-native-worklets": "0.13.0" }, "optionalPeers": ["@expo/ui", "@types/react", "expo", "expo-localization", "expo-maps", "expo-sqlite", "react", "react-native", "react-native-worklets"] }, "sha512-xV+sSsHFRwYNlLEG9DRCUaqJ6R/KbDiLTfmwU5fn5WtCNnbq0DU2zQeasXynZpN/MoVHaQ6UjF62OqLx6rLEYg=="],
+    "@swipt/api": ["@swipt/api@0.1.0-nightly.143", "", { "dependencies": { "@standard-schema/spec": "^1.1.0" }, "peerDependencies": { "@expo/ui": "~58.0.26", "@types/react": "~19.3.0", "expo": "~58.0.22", "expo-localization": "~58.0.5", "expo-maps": "~58.0.11", "expo-sqlite": "~58.0.15", "react": "19.3.0", "react-native": "0.88.1", "react-native-worklets": "0.13.0" }, "optionalPeers": ["@expo/ui", "@types/react", "expo", "expo-localization", "expo-maps", "expo-sqlite", "react", "react-native", "react-native-worklets"] }, "sha512-hhZDZx2gLV3j+M6iPsGqFTTYnRIvMiV9BPbtIdkop25V+JX9U+EPq7gbq1ZFwc1ABPXBh8995i4A7FcmdB9i5g=="],
 
-    "@swipt/builder": ["@swipt/builder@0.1.0-nightly.137", "", { "dependencies": { "@babel/core": "^7.29.7", "@babel/plugin-transform-block-scoping": "^7.29.12", "@babel/runtime": "^7.29.10", "babel-preset-expo": "~58.0.23", "esbuild": "^0.28.2", "typescript": "7.0.2" }, "peerDependencies": { "@swipt/api": "0.1.0-nightly.137" } }, "sha512-ONGSyoPHRcHFQixXuobe5KXBWektSjYr/m1kMf0M7qXNhrdYkp0GoHPN+ObgUJJ/fhGxojjseMOGULTJWCFZYg=="],
+    "@swipt/builder": ["@swipt/builder@0.1.0-nightly.143", "", { "dependencies": { "@babel/core": "^7.29.7", "@babel/plugin-transform-block-scoping": "^7.29.12", "@babel/runtime": "^7.29.10", "babel-preset-expo": "~58.0.23", "esbuild": "^0.28.2", "typescript": "7.0.2" }, "peerDependencies": { "@swipt/api": "0.1.0-nightly.143" } }, "sha512-JI5X7vxT+FEXJAqTfCMXDvFzJrCBFiPpUnVuolnN1DXQgaC+uHeAX1iCa0+sBMSnem2LUzHl+X4zqxFrorlsDw=="],
 
-    "@swipt/cli": ["@swipt/cli@0.1.0-nightly.137", "", { "dependencies": { "@swipt/developer-disk-image": "27.2.1" }, "optionalDependencies": { "@swipt/driver-darwin-arm64": "0.1.0-nightly.137", "@swipt/driver-darwin-x64": "0.1.0-nightly.137", "@swipt/driver-linux-arm64": "0.1.0-nightly.137", "@swipt/driver-linux-x64": "0.1.0-nightly.137", "@swipt/driver-win32-arm64": "0.1.0-nightly.137", "@swipt/driver-win32-x64": "0.1.0-nightly.137" }, "hasInstallScript": true, "bin": { "swipt": "bin/swipt" } }, "sha512-36Lhb+2UFw9l646Usgyuey5QAjCUmD/SfjfrSLyITSAQFo/5kJVkBHv4KAwlYjNrecT1h5fbqJmQVCyKi4lTfA=="],
+    "@swipt/cli": ["@swipt/cli@0.1.0-nightly.143", "", { "dependencies": { "@swipt/developer-disk-image": "27.2.1" }, "optionalDependencies": { "@swipt/driver-darwin-arm64": "0.1.0-nightly.143", "@swipt/driver-darwin-x64": "0.1.0-nightly.143", "@swipt/driver-linux-arm64": "0.1.0-nightly.143", "@swipt/driver-linux-x64": "0.1.0-nightly.143", "@swipt/driver-win32-arm64": "0.1.0-nightly.143", "@swipt/driver-win32-x64": "0.1.0-nightly.143" }, "hasInstallScript": true, "bin": { "swipt": "bin/swipt" } }, "sha512-CWG1HOPss2/ZFeLsD2L8h/oWNwPy/Lo9FB9JJset/jE6L8re8iLKF0G4GVINX/ZRCBgkIKPWA8XB5ND7dKe6Tg=="],
 
     "@swipt/developer-disk-image": ["@swipt/developer-disk-image@27.2.1", "", {}, "sha512-B8ylJxCKEztsgsDtmcHB8aYTuITdR8cFAFKdK1LYReiRkJRdTHX4iRznP4xseEwFOzjXuhpe6HhbQIiDgZYzqQ=="],
 
-    "@swipt/driver-darwin-arm64": ["@swipt/driver-darwin-arm64@0.1.0-nightly.137", "", { "os": "darwin", "cpu": "arm64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-b5LFdh/kKX/xb3BqezPIoUtOGrp0gZxlnk3UyRwTIDhHpoOHE6p/8GqWnWODQ57vbr3Qz+0qLJYcunG5R1enAw=="],
+    "@swipt/driver-darwin-arm64": ["@swipt/driver-darwin-arm64@0.1.0-nightly.143", "", { "os": "darwin", "cpu": "arm64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-nT7Mwa1gc6TaXJH/PIEVYU1liszqMHzdKUeXe22nboVGsKm12gqxvSc8lRe+wH9SwpcT1w/mmz4htVCmB/enmg=="],
 
-    "@swipt/driver-darwin-x64": ["@swipt/driver-darwin-x64@0.1.0-nightly.137", "", { "os": "darwin", "cpu": "x64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-YIy7iRSmPpv74JapAMyNPLu3UTak2W9nphfE6MZt9K0M0n7ihk5kNVGkQS5LBkDwwRKbFQmesS5vqrNr88XqyA=="],
+    "@swipt/driver-darwin-x64": ["@swipt/driver-darwin-x64@0.1.0-nightly.143", "", { "os": "darwin", "cpu": "x64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-e3W6+2w0PFMus/PX65UFUaM2Bk/kuxPMVPRUHcDJpSsD9pnDKClcagecotvbb4q80jcOkfNLxnUJvOUhrHVFGQ=="],
 
-    "@swipt/driver-linux-arm64": ["@swipt/driver-linux-arm64@0.1.0-nightly.137", "", { "os": "linux", "cpu": "arm64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-v0ocfkMs/i/1zE3V1WkEgRAx0LeKzj7J/wf8R9fChHO6VD/jI0bCpXkYh7BphZA3EAwIC/oz/d+zZitomtgzXw=="],
+    "@swipt/driver-linux-arm64": ["@swipt/driver-linux-arm64@0.1.0-nightly.143", "", { "os": "linux", "cpu": "arm64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-gL1a60O0OSNKjifqmb4W5poYj9uFqVSlNZMGAuhGR4ZVgHpVsAVxQ5+eNqydxya7+JOsP05f18lR8xbAKbR9Jg=="],
 
-    "@swipt/driver-linux-x64": ["@swipt/driver-linux-x64@0.1.0-nightly.137", "", { "os": "linux", "cpu": "x64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-iI8LhupGb776lOtzcdep2XITyYCbUz0qBt6JWQCAURSgg2EyY4naPVzcDQgK/RvXY1vtdwwCgVefNTEdQkiiVg=="],
+    "@swipt/driver-linux-x64": ["@swipt/driver-linux-x64@0.1.0-nightly.143", "", { "os": "linux", "cpu": "x64", "bin": { "swipt": "swipt", "swipt-driver": "swipt-driver" } }, "sha512-JPdKZ6q31YFQkfzx/0ScEPQlAZuzj6GDEQJYoBS+waLEEfF1P+wP5gPVnWsoxrfvJmO4/yhp4Kh7Ecfo45MZeQ=="],
 
-    "@swipt/driver-win32-arm64": ["@swipt/driver-win32-arm64@0.1.0-nightly.137", "", { "os": "win32", "cpu": "arm64", "bin": { "swipt": "swipt.exe", "swipt-driver": "swipt-driver.exe" } }, "sha512-6092WjtdeU3WsZIyoulfAUKLHce0P8Fd0bOGcspLoo9J1xQ5WWGQQmHrfdDgHmZ+QyyIsUoYeSGXbWgQhjqYfg=="],
+    "@swipt/driver-win32-arm64": ["@swipt/driver-win32-arm64@0.1.0-nightly.143", "", { "os": "win32", "cpu": "arm64", "bin": { "swipt": "swipt.exe", "swipt-driver": "swipt-driver.exe" } }, "sha512-GRLjvZ/iWHnbTDsYVE9ctKT4rv7k+3DnXcYF8WXsbCNEDep2mBOtSEQlrc8NCV04qzn83PMABcaDkOa7GpfWWQ=="],
 
-    "@swipt/driver-win32-x64": ["@swipt/driver-win32-x64@0.1.0-nightly.137", "", { "os": "win32", "cpu": "x64", "bin": { "swipt": "swipt.exe", "swipt-driver": "swipt-driver.exe" } }, "sha512-E21Lzj+R8PawZGsy0HJ/Jx8cN8qXllhztQ/VGwT+Z7fexJdahgAxe9syvoIcrmqUkAoi6oqyxKCmGySEQTSo7w=="],
+    "@swipt/driver-win32-x64": ["@swipt/driver-win32-x64@0.1.0-nightly.143", "", { "os": "win32", "cpu": "x64", "bin": { "swipt": "swipt.exe", "swipt-driver": "swipt-driver.exe" } }, "sha512-FwIZ0WGD0oUcr5gkJwrAUTrZuHhXpnPAlaVqObq0x0lxXPyo8ST2WXNMrM0cYxC+sOeo2hDWhHcq9yADVVdoqg=="],
 
     "@types/istanbul-lib-coverage": ["@types/istanbul-lib-coverage@2.0.6", "", {}, "sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w=="],
 
@@ -561,6 +579,8 @@
     "cli-cursor": ["cli-cursor@2.1.0", "", { "dependencies": { "restore-cursor": "^2.0.0" } }, "sha512-8lgKz8LmCRYZZQDpRyT2m5rKJ08TnU4tR9FFFW2rxpxR1FzWi4PQ/NfyODchAatHaUgnSPVcx/R5w6NuTBzFiw=="],
 
     "cli-spinners": ["cli-spinners@2.9.2", "", {}, "sha512-ywqV+5MmyL4E7ybXgKys4DugZbX0FC6LnwrhjuykIjnK9k8OQacQ7axGKnjDXWNhns0xot3bZI5h55H8yo9cJg=="],
+
+    "clipboard-history": ["clipboard-history@workspace:clipboard-history"],
 
     "cliui": ["cliui@8.0.1", "", { "dependencies": { "string-width": "^4.2.0", "strip-ansi": "^6.0.1", "wrap-ansi": "^7.0.0" } }, "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ=="],
 

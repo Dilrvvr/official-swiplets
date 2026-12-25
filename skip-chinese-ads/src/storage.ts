@@ -77,7 +77,7 @@ const create = [
   sql`CREATE INDEX IF NOT EXISTS records_time ON records (time)`,
   sql`CREATE INDEX IF NOT EXISTS records_app ON records (app)`,
   sql`CREATE TABLE IF NOT EXISTS controls (
-    app TEXT NOT NULL, position INTEGER NOT NULL, x REAL NOT NULL, y REAL NOT NULL, width REAL NOT NULL, height REAL NOT NULL, class TEXT,
+    app TEXT NOT NULL, position INTEGER NOT NULL, screen TEXT NOT NULL, x REAL NOT NULL, y REAL NOT NULL, width REAL NOT NULL, height REAL NOT NULL, class TEXT,
     PRIMARY KEY (app, position)
   )`,
   sql`CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY, fuzzy_skip INTEGER NOT NULL DEFAULT 0, close_popups INTEGER NOT NULL DEFAULT 1)`,
@@ -85,34 +85,22 @@ const create = [
   sql`INSERT OR IGNORE INTO settings (id) VALUES (1)`,
 ];
 
-const migrations = [
-  [
-    sql`DELETE FROM controls`,
-    sql`ALTER TABLE controls ADD COLUMN screen TEXT NOT NULL DEFAULT ''`,
-  ],
-];
-
 const open = () => {
   const db = drizzle(
     openDatabaseSync("skip-chinese-ads.db", { enableChangeListener: true }),
     { schema },
   );
-  for (const statement of create) {
-    db.run(statement);
-  }
   db.transaction(
     (transaction) => {
-      // A raw get() leaves its statement unfinished, which pins the connection
-      // to the snapshot it read.
-      const versions = transaction.all<{ version: number }>(
-        sql`SELECT user_version AS version FROM pragma_user_version`,
+      const current = transaction.all(
+        sql`SELECT 1 FROM pragma_table_info('controls') WHERE name = 'screen'`,
       );
-      for (const migration of migrations.slice(versions[0]?.version)) {
-        for (const statement of migration) {
-          transaction.run(statement);
-        }
+      if (current.length === 0) {
+        transaction.run(sql`DROP TABLE IF EXISTS controls`);
       }
-      transaction.run(sql.raw(`PRAGMA user_version = ${migrations.length}`));
+      for (const statement of create) {
+        transaction.run(statement);
+      }
     },
     { behavior: "immediate" },
   );

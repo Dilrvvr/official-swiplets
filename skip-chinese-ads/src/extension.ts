@@ -43,8 +43,8 @@ const skipText = /跳[过過]/;
 const skipTextHeight = 10;
 const skipTextLanguages = ["zh-Hans", "zh-Hant"];
 const freshFrameMs = 400;
-const textVanishMs = 1_000;
-const controlVanishMs = 1_500;
+const textVanishMs = 3_000;
+const controlVanishMs = 3_000;
 
 const popupWindowMs = 5_000;
 const closeSize = 80;
@@ -87,7 +87,6 @@ interface SkipText {
   readonly text: string;
   readonly frame: Rect;
   readonly center: Point;
-  readonly image: RasterImage;
 }
 
 const describe = (element: AccessibilityElement) =>
@@ -100,9 +99,6 @@ const centerOf = ([x, y, width, height]: Rect): Point => [
 
 const distance = ([ax, ay]: Point, [bx, by]: Point) =>
   Math.hypot(ax - bx, ay - by);
-
-const covers = ([x, y, width, height]: Rect, [px, py]: Point) =>
-  px >= x && px <= x + width && py >= y && py <= y + height;
 
 const overlaps = (
   [ax, ay, aWidth, aHeight]: Rect,
@@ -210,52 +206,44 @@ const learn = async (
   await writeControls(round.app, round.learned);
 };
 
-const skipByAccessibility = async (round: Round) => {
-  while (!round.signal.aborted) {
+const skipByAccessibility = async (
+  round: Round,
+  search: AbortSignal,
+  claim: () => void,
+) => {
+  round.log("searching for the skip control via accessibility");
+  while (!search.aborted) {
     const timeLeft = adTimeLeft(round);
     if (timeLeft <= 0) {
       return;
     }
-    round.log("searching for the skip control via accessibility");
     const found = await accessibility.find(round.selectors, {
       timeoutMs: timeLeft,
       poll: true,
-      pollTimeoutMs: round.adWindowMs,
-      signal: round.signal,
+      pollTimeoutMs: timeLeft,
+      signal: search,
     });
-    if (found === null) {
+    if (found === null || search.aborted) {
       return;
     }
-    const detected = Date.now();
-    const control = describe(found);
     if (found.frame === undefined) {
-      round.log(`${control} has no position`);
       continue;
     }
+    const control = describe(found);
+    const point = found.point ?? centerOf(found.frame);
+    claim();
     const tapping = Date.now();
-    try {
-      if (found.disabled === true) {
-        await input.tap(centerOf(found.frame), { signal: round.signal });
-      } else {
-        await accessibility.tap(found, {
-          timeoutMs: timeLeft,
-          signal: round.signal,
-        });
-      }
-    } catch (error) {
-      if ((error as Error).name !== "TimeoutError") {
-        throw error;
-      }
-      round.log(`${control} cannot be tapped: ${(error as Error).message}`);
-      continue;
-    }
+    await input.tap(point, { signal: round.signal });
     const tapMs = Date.now() - tapping;
-    round.log(`tapped ${control} in ${tapMs}ms`);
+    round.log(
+      `tapped ${control} at [${point.map(Math.round)}] in ${tapMs}ms`,
+    );
     if (
-      (await controlAfterTap(round.selectors, () => true, round.signal)) !== null
+      (await controlAfterTap(round.selectors, () => true, round.signal)) !==
+      null
     ) {
       round.log(`${control} is still there after the tap`);
-      continue;
+      return;
     }
     const gone = Date.now();
     const { screen: display } = await device.info({ signal: round.signal });
@@ -274,7 +262,7 @@ const skipByAccessibility = async (round: Round) => {
       ms: tapping - round.launched,
       text: found.label ?? found.class ?? "",
       kind: "skip",
-      detected: detected - round.launched,
+      detected: tapping - round.launched,
       tapMs,
       gone: gone - round.launched,
     });
@@ -305,7 +293,6 @@ const findSkipText = async (
             text: match[0],
             frame: box.frame,
             center: box.center,
-            image,
           };
         }
       }
@@ -315,19 +302,16 @@ const findSkipText = async (
   return found.find((it) => it !== null) ?? null;
 };
 
-const textAfterTap = async (
+const textVanishes = async (
   stream: ScreenStream,
   learned: readonly SkipControl[],
-  tapped: SkipText,
   signal: AbortSignal,
 ) => {
   const watching = AbortSignal.any([signal, AbortSignal.timeout(textVanishMs)]);
-  let shown: SkipText | null = tapped;
   try {
     for await (const image of stream.frames.values({ signal: watching })) {
-      shown = await findSkipText(image, learned, watching);
-      if (shown === null || !covers(shown.frame, tapped.center)) {
-        return shown;
+      if ((await findSkipText(image, learned, watching)) === null) {
+        return true;
       }
     }
   } catch (error) {
@@ -335,76 +319,80 @@ const textAfterTap = async (
       throw error;
     }
   }
-  return shown;
+  return false;
 };
 
-const skipOnScreen = async (round: Round, timeLeft: number) => {
-  const window = AbortSignal.any([
-    round.signal,
-    AbortSignal.timeout(Math.ceil(Math.min(defaultAdWindowMs, timeLeft) / 2)),
-  ]);
-  const { screen: size } = await device.info({ signal: window });
-  const display = screenOf(size);
-  if (!round.learned.some((control) => control.screen === display)) {
-    return;
-  }
-  const stream = await screen.open({ signal: window });
+const skipOnScreen = async (
+  round: Round,
+  display: string,
+  search: AbortSignal,
+  claim: () => void,
+) => {
+  const stream = await screen.open({ signal: search });
   try {
-    for await (const image of stream.frames.values({ signal: window })) {
-      if (screenOf(image) !== display) {
+    for await (const frame of stream.frames.values({ signal: search })) {
+      let image = frame;
+      let shown = await findSkipText(image, round.learned, search);
+      if (
+        shown !== null &&
+        image.timestamp !== null &&
+        Date.now() - image.timestamp > freshFrameMs
+      ) {
+        image = await stream.frames.get({ signal: search });
+        shown = await findSkipText(image, round.learned, search);
+      }
+      if (screenOf(image) !== display || search.aborted) {
         return;
       }
-      let shown = await findSkipText(image, round.learned, window);
       if (shown === null) {
         continue;
       }
-      const detected = Date.now();
-      const age = image.timestamp === null ? 0 : detected - image.timestamp;
-      if (age > freshFrameMs) {
-        const latest = await stream.frames.get({ signal: window });
-        if (screenOf(latest) !== display) {
-          return;
-        }
-        shown = await findSkipText(latest, round.learned, window);
-        if (shown === null) {
-          continue;
-        }
-      }
-      const { text, center: point } = shown;
-      round.log(
-        `screen shows "${text}" at [${point.map(Math.round)}], frame from ${Math.round(age)}ms ago`,
-      );
+      const { text, center } = shown;
+      claim();
       const tapping = Date.now();
-      await input.tap(point, { signal: window });
+      await input.tap(center, { signal: round.signal });
       const tapMs = Date.now() - tapping;
-      round.log(`tapped [${point.map(Math.round)}] for "${text}" in ${tapMs}ms`);
-      const still = await textAfterTap(
-        stream,
-        round.learned,
-        shown,
-        round.signal,
+      round.log(
+        `tapped "${text}" at [${center.map(Math.round)}] on the screen in ${tapMs}ms`,
       );
-      if (still === null) {
-        return {
-          shown,
-          tapping,
-          appeared: image.timestamp,
-          detected,
-          tapMs,
-          gone: Date.now(),
-        };
-      }
-      if (covers(still.frame, point)) {
+      if (!(await textVanishes(stream, round.learned, round.signal))) {
         round.log(`"${text}" is still there after the tap`);
-      } else {
-        round.log(
-          `"${text}" moved to [${still.center.map(Math.round)}] after the tap`,
-        );
+        return;
       }
+      const gone = Date.now();
+      await learn(round, display, shown.frame, undefined, `"${text}"`);
+      await appendRecord({
+        time: tapping,
+        app: round.app,
+        fuzzy: round.fuzzy,
+        quick: true,
+        ms: tapping - round.launched,
+        text,
+        kind: "skip",
+        appeared:
+          frame.timestamp === null
+            ? undefined
+            : frame.timestamp - round.launched,
+        detected: tapping - round.launched,
+        tapMs,
+        gone: gone - round.launched,
+      });
+      return;
     }
   } finally {
     await stream.close();
   }
+};
+
+const learnedOnDisplay = async (round: Round) => {
+  if (round.learned.length === 0 || captureWarningApps.has(round.app)) {
+    return null;
+  }
+  const { screen: size } = await device.info({ signal: round.signal });
+  const display = screenOf(size);
+  return round.learned.some((control) => control.screen === display)
+    ? display
+    : null;
 };
 
 const skipAd = async (round: Round) => {
@@ -412,40 +400,39 @@ const skipAd = async (round: Round) => {
   if (timeLeft <= 0) {
     return;
   }
-  if (round.learned.length > 0 && !captureWarningApps.has(round.app)) {
-    const result = await skipOnScreen(round, timeLeft).catch((error: Error) => {
-      if (!round.signal.aborted && error.name !== "TimeoutError") {
+  const display = await learnedOnDisplay(round);
+  if (display === null) {
+    await skipByAccessibility(round, round.signal, () => {});
+    return;
+  }
+  const onScreen = new AbortController();
+  const byAccessibility = new AbortController();
+  const window = AbortSignal.any([
+    round.signal,
+    AbortSignal.timeout(Math.ceil(timeLeft)),
+  ]);
+  const screenSearch = AbortSignal.any([window, onScreen.signal]);
+  const accessibilitySearch = AbortSignal.any([window, byAccessibility.signal]);
+  await Promise.all([
+    skipOnScreen(round, display, screenSearch, () =>
+      byAccessibility.abort(),
+    ).catch((error: Error) => {
+      if (!screenSearch.aborted) {
         console.warn(`${round.app}: screen recognition failed`, error);
       }
-    });
-    if (result) {
-      const { shown, tapping, appeared, detected, tapMs, gone } = result;
-      await learn(
-        round,
-        screenOf(shown.image),
-        shown.frame,
-        undefined,
-        `"${shown.text}"`,
-      );
-      await appendRecord({
-        time: tapping,
-        app: round.app,
-        fuzzy: round.fuzzy,
-        quick: true,
-        ms: tapping - round.launched,
-        text: shown.text,
-        kind: "skip",
-        appeared: appeared === null ? undefined : appeared - round.launched,
-        detected: detected - round.launched,
-        tapMs,
-        gone: gone - round.launched,
-      });
-      return;
-    }
-  }
-  await retryWhileUnavailable(round, round.started, round.adWindowMs, () =>
-    skipByAccessibility(round),
-  );
+    }),
+    sleep(Math.min(defaultAdWindowMs, timeLeft) / 2, {
+      signal: accessibilitySearch,
+    })
+      .then(() =>
+        skipByAccessibility(round, accessibilitySearch, () => onScreen.abort()),
+      )
+      .catch((error: Error) => {
+        if (!accessibilitySearch.aborted) {
+          throw error;
+        }
+      }),
+  ]);
 };
 
 const closePopups = async (
@@ -490,12 +477,16 @@ const closePopups = async (
       round.log(`popup control ${control} is too large to tap`);
       return;
     }
+    const remaining = popupWindowMs - (Date.now() - shownAt);
+    if (remaining <= 0) {
+      return;
+    }
     const point = centerOf(found.frame);
     const acting = Date.now();
     if (swipe === undefined) {
       try {
         await accessibility.tap(found, {
-          timeoutMs: Math.max(popupWindowMs - (Date.now() - shownAt), 0),
+          timeoutMs: remaining,
           signal: round.signal,
         });
       } catch (error) {
@@ -554,28 +545,6 @@ const closePopups = async (
   }
 };
 
-const retryWhileUnavailable = async (
-  round: Round,
-  windowStart: number,
-  windowMs: number,
-  attempt: () => Promise<void>,
-) => {
-  while (!round.signal.aborted) {
-    try {
-      await attempt();
-      return;
-    } catch (error) {
-      if (
-        (error as Error).name !== "UnavailableError" ||
-        Date.now() - windowStart > windowMs
-      ) {
-        throw error;
-      }
-      console.warn(`${round.app}: the tree is unavailable, retrying`, error);
-    }
-  }
-};
-
 const runRound = async (
   app: string,
   pid: number,
@@ -593,7 +562,13 @@ const runRound = async (
     adWindowMs: adWindows[app] ?? defaultAdWindowMs,
     fuzzy,
     selectors: [...(fuzzy ? sdkRules : rules[app].flat()), countdownRule].map(
-      (rule) => ({ ...rule, app, not: rewarded }),
+      (rule) => ({
+        ...rule,
+        app,
+        not: rewarded,
+        offScreen: false,
+        inert: false,
+      }),
     ),
     learned: await readControls(app),
     signal,
@@ -628,9 +603,11 @@ const runRound = async (
             }
           }),
       ...[...popupGroups.values()].map((candidates) =>
-        retryWhileUnavailable(round, shownAt, popupWindowMs, () =>
-          closePopups(round, shownAt, candidates),
-        ),
+        closePopups(round, shownAt, candidates).catch((error: Error) => {
+          if (error.name !== "AbortError") {
+            console.warn(`${app} pid ${pid}: closing popups failed`, error);
+          }
+        }),
       ),
     ]);
   } finally {

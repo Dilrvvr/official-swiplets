@@ -1,11 +1,9 @@
 import {
   Button,
-  DisclosureGroup,
   Form,
   HStack,
   Host,
   Image,
-  LabeledContent,
   NavigationDestination,
   NavigationLink,
   NavigationStack,
@@ -67,53 +65,49 @@ export default function App() {
     () => groupRecords(records, (record) => record.app),
     [records],
   );
-  const appIds = groups.map(([id]) => id).sort().join("\n");
+  const appIds = groups
+    .map(([id]) => id)
+    .sort()
+    .join("\n");
   useEffect(() => {
     if (!appIds) return;
     recordedApps().then(
       (list) => setApps(new Map(list.map((app) => [app.bundleId, app]))),
-      (error: Error) => console.error(error),
+      reportError,
     );
   }, [appIds]);
-  const rows = groups.map(([id, entries]) => {
+  const rows = groups.flatMap(([id, entries]) => {
     const app = apps.get(id);
-    return { id, entries, name: app?.name ?? id, icon: app?.icon };
+    return app ? [{ app, entries }] : [];
   });
   return (
     <Host style={{ flex: 1 }}>
       <NavigationStack>
         <Toolbar modifiers={[navigationTitle(strings.title)]}>
           <Form>
-            <Section footer={<Text>{strings.footer}</Text>}>
+            <Section>
               <Toggle
                 label={strings.enabled}
                 isOn={service.enabled}
                 onIsOnChange={(enabled) => service.setEnabled(enabled)}
               />
-              {service.status === "failed" && <Text>{service.error}</Text>}
             </Section>
-            <Section title={strings.records}>
-              {rows.length === 0 ? (
-                <Text>{strings.noRecords}</Text>
-              ) : (
-                rows.map(({ id, name, icon, entries }) => (
-                  <NavigationLink key={id} value={id}>
+            {rows.length > 0 && (
+              <Section title={strings.records}>
+                {rows.map(({ app, entries }) => (
+                  <NavigationLink key={app.bundleId} value={app.bundleId}>
                     <HStack spacing={12}>
-                      {icon && (
-                        <Image
-                          uiImage={icon}
-                          modifiers={[
-                            resizable(),
-                            frame({ width: 40, height: 40 }),
-                            clipShape("roundedRectangle", 9),
-                          ]}
-                        />
-                      )}
+                      <Image
+                        uiImage={app.icon}
+                        modifiers={[
+                          resizable(),
+                          frame({ width: 40, height: 40 }),
+                          clipShape("roundedRectangle", 9),
+                        ]}
+                      />
                       <VStack alignment="leading" spacing={2}>
-                        <Text>{name}</Text>
-                        <Text modifiers={caption}>
-                          {strings[entries[0].method]}
-                        </Text>
+                        <Text>{app.name}</Text>
+                        <LatestTime time={entries[0].time} />
                       </VStack>
                       <Spacer />
                       <Text modifiers={[secondary, monospacedDigit()]}>
@@ -121,9 +115,9 @@ export default function App() {
                       </Text>
                     </HStack>
                   </NavigationLink>
-                ))
-              )}
-            </Section>
+                ))}
+              </Section>
+            )}
           </Form>
           <Toolbar.Content>
             <ToolbarItem placement="topBarLeading">
@@ -135,9 +129,9 @@ export default function App() {
             </ToolbarItem>
           </Toolbar.Content>
         </Toolbar>
-        {rows.map(({ id, name, entries }) => (
-          <NavigationDestination key={id} value={id}>
-            <AppRecords name={name} records={entries} />
+        {rows.map(({ app, entries }) => (
+          <NavigationDestination key={app.bundleId} value={app.bundleId}>
+            <AppRecords name={app.name} records={entries} />
           </NavigationDestination>
         ))}
       </NavigationStack>
@@ -145,16 +139,7 @@ export default function App() {
   );
 }
 
-const duration = (ms: number) =>
-  ms < 1000
-    ? `${Math.round(ms).toLocaleString()} ms`
-    : `${(ms / 1000).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s`;
-
-const clock = new Intl.DateTimeFormat(undefined, {
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-});
+const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
 
 function dayTitle(day: number) {
   const today = new Date();
@@ -170,50 +155,41 @@ function dayTitle(day: number) {
   });
 }
 
-function AppRecords({ name, records }: { name: string; records: RecordRow[] }) {
-  const days = groupRecords(records, ({ time }) =>
-    new Date(time).setHours(0, 0, 0, 0),
-  );
-  return (
-    <Toolbar modifiers={[navigationTitle(name)]}>
-      <Form>
-        {days.map(([day, entries]) => (
-          <Section key={day} title={dayTitle(day)}>
-            {entries.map((record) => (
-              <RecordDetails key={record.id} record={record} />
-            ))}
-          </Section>
-        ))}
-      </Form>
-    </Toolbar>
+// Intl ignores the 24-Hour Time setting, which a native date follows.
+function LatestTime({ time }: { time: number }) {
+  const day = startOfDay(time);
+  return day === startOfDay(Date.now()) ? (
+    <Text date={new Date(time)} dateStyle="time" modifiers={caption} />
+  ) : (
+    <Text modifiers={caption}>{dayTitle(day)}</Text>
   );
 }
 
-function RecordDetails({ record }: { record: RecordRow }) {
-  const steps: [string, number][] = [
-    [strings.timingWait, record.waitMs],
-    [strings.timingLocate, record.locateMs],
-    [strings.timingTapped, record.tapMs],
-  ];
+function AppRecords({ name, records }: { name: string; records: RecordRow[] }) {
   return (
-    <DisclosureGroup>
-      <DisclosureGroup.Label>
-        <HStack>
-          <VStack alignment="leading" spacing={2}>
-            <Text>{strings[record.method]}</Text>
-            <Text modifiers={caption}>{clock.format(record.time)}</Text>
-          </VStack>
-          <Spacer />
-          <Text modifiers={[secondary, monospacedDigit()]}>
-            {duration(steps.reduce((sum, [, ms]) => sum + ms, 0))}
-          </Text>
-        </HStack>
-      </DisclosureGroup.Label>
-      {steps.map(([label, ms]) => (
-        <LabeledContent key={label} label={label}>
-          <Text modifiers={[monospacedDigit()]}>{duration(ms)}</Text>
-        </LabeledContent>
-      ))}
-    </DisclosureGroup>
+    <Toolbar modifiers={[navigationTitle(name)]}>
+      <Form>
+        {groupRecords(records, ({ time }) => startOfDay(time)).map(
+          ([day, entries]) => (
+            <Section key={day} title={dayTitle(day)}>
+              {entries.map(({ id, time, quick, ms }) => (
+                <HStack key={id}>
+                  <VStack alignment="leading" spacing={2}>
+                    <Text date={new Date(time)} dateStyle="time" />
+                    <Text modifiers={caption}>
+                      {quick ? strings.quickDenial : strings.firstDenial}
+                    </Text>
+                  </VStack>
+                  <Spacer />
+                  <Text modifiers={[secondary, monospacedDigit()]}>
+                    {`${ms.toLocaleString()} ms`}
+                  </Text>
+                </HStack>
+              ))}
+            </Section>
+          ),
+        )}
+      </Form>
+    </Toolbar>
   );
 }
