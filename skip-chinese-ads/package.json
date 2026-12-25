@@ -58,9 +58,8 @@
       "zh-Hant-HK": "跳過廣告"
     },
     "icon": {
-      "color": "#2B151B",
-      "ios": "forward.end.fill",
-      "symbolColor": "#FF837A"
+      "color": "purple",
+      "ios": "forward.end.fill"
     },
     "platforms": {
       "ios": {
@@ -77,9 +76,9 @@
   },
   "devDependencies": {
     "@expo/ui": "~58.0.26",
-    "@swipt/api": "0.1.0-nightly.143",
-    "@swipt/builder": "0.1.0-nightly.143",
-    "@swipt/cli": "0.1.0-nightly.143",
+    "@swipt/api": "0.1.0-nightly.144",
+    "@swipt/builder": "0.1.0-nightly.144",
+    "@swipt/cli": "0.1.0-nightly.144",
     "@types/react": "~19.3.0",
     "expo-sqlite": "~58.0.15",
     "react": "19.3.0",

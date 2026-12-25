@@ -66,13 +66,15 @@
     "simulate-location",
     "activity-monitor",
     "deny-paste",
-    "clipboard-history"
+    "clipboard-history",
+    "charging-test",
+    "parts-identifier"
   ],
   "scripts": {
     "build": "bun run --filter '*' build",
     "check": "bun run --filter '*' check"
   },
   "devDependencies": {
-    "@swipt/cli": "0.1.0-nightly.143"
+    "@swipt/cli": "0.1.0-nightly.144"
   }
 }

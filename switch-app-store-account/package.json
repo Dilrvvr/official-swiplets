@@ -58,9 +58,8 @@
       "zh-Hant-HK": "切換 App Store 帳户"
     },
     "icon": {
-      "color": "#191D36",
-      "ios": "person.2.circle.fill",
-      "symbolColor": "#B7C5FF"
+      "color": "indigo",
+      "ios": "person.2.gobackward"
     },
     "platforms": {
       "ios": {
@@ -77,9 +76,9 @@
   },
   "devDependencies": {
     "@expo/ui": "~58.0.26",
-    "@swipt/api": "0.1.0-nightly.143",
-    "@swipt/builder": "0.1.0-nightly.143",
-    "@swipt/cli": "0.1.0-nightly.143",
+    "@swipt/api": "0.1.0-nightly.144",
+    "@swipt/builder": "0.1.0-nightly.144",
+    "@swipt/cli": "0.1.0-nightly.144",
     "@types/react": "~19.3.0",
     "react": "19.3.0",
     "typescript": "^7.0.2"

@@ -58,9 +58,8 @@
       "zh-Hant-HK": "模擬位置"
     },
     "icon": {
-      "color": "#102C29",
-      "ios": "location.fill",
-      "symbolColor": "#65E3C3"
+      "color": "blue",
+      "ios": "location.fill"
     },
     "platforms": {
       "ios": {
@@ -77,9 +76,9 @@
   },
   "devDependencies": {
     "@expo/ui": "~58.0.26",
-    "@swipt/api": "0.1.0-nightly.143",
-    "@swipt/builder": "0.1.0-nightly.143",
-    "@swipt/cli": "0.1.0-nightly.143",
+    "@swipt/api": "0.1.0-nightly.144",
+    "@swipt/builder": "0.1.0-nightly.144",
+    "@swipt/cli": "0.1.0-nightly.144",
     "@types/react": "~19.3.0",
     "expo-maps": "~58.0.11",
     "react": "19.3.0",

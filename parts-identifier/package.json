@@ -1,0 +1,93 @@
+{
+  "name": "parts-identifier",
+  "version": "0.1.0",
+  "private": true,
+  "swiplet": {
+    "id": "parts-identifier",
+    "name": "Parts Identifier",
+    "localizedNames": {
+      "ar": "معرّف القِطع",
+      "bg": "Идентификатор на части",
+      "bn": "পার্টস আইডেন্টিফায়ার",
+      "ca": "Identificador de Components",
+      "cs": "Identifikace dílů",
+      "da": "Identifikation af dele",
+      "de": "Teile-Erkennung",
+      "el": "Αναγνώριση εξαρτημάτων",
+      "es": "Identificador de Piezas",
+      "es-419": "Identificador de Piezas",
+      "fi": "Osien tunnistus",
+      "fr": "Identification des pièces",
+      "fr-CA": "Identification des pièces",
+      "gu": "પાર્ટ્સ આઇડેન્ટિફાયર",
+      "he": "זיהוי רכיבים",
+      "hi": "पार्ट्स आइडेंटिफ़ायर",
+      "hr": "Prepoznavanje dijelova",
+      "hu": "Alkatrész-azonosító",
+      "id": "Pengenal Komponen",
+      "it": "Identificazione Parti",
+      "ja": "部品識別",
+      "kk": "Бөлшектерді анықтау",
+      "kn": "ಭಾಗಗಳ ಗುರುತಿಸುವಿಕೆ",
+      "ko": "부품 식별",
+      "lt": "Dalių atpažinimas",
+      "ml": "പാർട്‌സ് ഐഡന്റിഫയർ",
+      "mr": "पार्ट्स आयडेंटिफायर",
+      "ms": "Pengecam Komponen",
+      "nb": "Delidentifikasjon",
+      "nl": "Onderdeelherkenning",
+      "or": "ପାର୍ଟ୍ସ ଆଇଡେଣ୍ଟିଫାୟାର୍",
+      "pa": "ਪਾਰਟਸ ਆਈਡੈਂਟੀਫਾਇਰ",
+      "pl": "Identyfikator części",
+      "pt-BR": "Identificador de Peças",
+      "pt-PT": "Identificador de Peças",
+      "ro": "Identificare componente",
+      "ru": "Идентификация деталей",
+      "sk": "Identifikácia dielov",
+      "sl": "Prepoznavanje delov",
+      "sv": "Komponentidentifiering",
+      "ta": "பாகங்கள் அடையாளங்காட்டி",
+      "te": "పార్ట్స్ ఐడెంటిఫైయర్",
+      "th": "ตัวระบุชิ้นส่วน",
+      "tr": "Parça Tanımlayıcı",
+      "uk": "Ідентифікація деталей",
+      "ur": "پارٹس آئیڈینٹیفائر",
+      "vi": "Nhận dạng Linh kiện",
+      "zh-Hans": "配件识别",
+      "zh-Hant": "零件識別",
+      "zh-Hant-HK": "零件識別"
+    },
+    "icon": {
+      "color": "gray",
+      "ios": "cpu.fill"
+    },
+    "platforms": {
+      "ios": [
+        {
+          "minimumVersion": 17
+        },
+        {
+          "jailbroken": true,
+          "minimumVersion": "16.4"
+        }
+      ]
+    },
+    "minimumAPILevel": 9,
+    "app": "./src/App.tsx",
+    "extension": "./src/extension.ts"
+  },
+  "scripts": {
+    "build": "swipt project build",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@expo/ui": "~58.0.26",
+    "@swipt/api": "0.1.0-nightly.144",
+    "@swipt/builder": "0.1.0-nightly.144",
+    "@swipt/cli": "0.1.0-nightly.144",
+    "@types/react": "~19.3.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "^7.0.2"
+  }
+}
